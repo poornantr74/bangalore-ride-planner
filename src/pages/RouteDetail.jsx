@@ -2,6 +2,7 @@ import React from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { 
   ArrowLeft, 
+  Home,
   MapPin, 
   Clock, 
   TrendingUp, 
@@ -32,6 +33,9 @@ const RouteDetail = () => {
         <button onClick={() => navigate('/routes')} className="back-btn">
           Back to Routes
         </button>
+        <button onClick={() => navigate('/')} className="back-btn home-btn">
+          🏠 Home
+        </button>
       </div>
     );
   }
@@ -59,6 +63,10 @@ const RouteDetail = () => {
         <button onClick={() => navigate('/routes')} className="back-button">
           <ArrowLeft size={20} />
           <span>Back to Routes</span>
+        </button>
+        <button onClick={() => navigate('/')} className="back-button home-btn">
+          <Home size={20} />
+          <span>Home</span>
         </button>
       </div>
 

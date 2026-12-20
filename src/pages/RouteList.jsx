@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
-import { Search, Filter, MapPin, Clock, TrendingUp, ChevronRight } from 'lucide-react';
+import { Search, Filter, MapPin, Clock, TrendingUp, ChevronRight, Home } from 'lucide-react';
 import { routes, categories } from '../data/routeData';
 
 const RouteList = () => {
@@ -58,6 +58,10 @@ const RouteList = () => {
             {filteredRoutes.length} route{filteredRoutes.length !== 1 ? 's' : ''} available
           </p>
         </div>
+        <button onClick={() => navigate('/')} className="back-button home-btn">
+          <Home size={20} />
+          <span>Home</span>
+        </button>
       </div>
 
       {/* Search and Filter Bar */}
