@@ -12,6 +12,7 @@ import {
   Star
 } from 'lucide-react';
 import { routes } from '../data/routeData';
+import WeatherWidget from '../components/WeatherWidget';
 
 const RouteDetail = () => {
   const { id } = useParams();
@@ -39,6 +40,13 @@ const RouteDetail = () => {
       default: return 'difficulty-easy';
     }
   };
+
+  // Destination name is the part after "→", e.g. "Nandi Hills" from
+  // "MG Road → Nandi Hills". Weather data is Bangalore-area weather
+  // (routeData.js has no coordinates per route).
+  const destinationName = route.name.includes('→')
+    ? route.name.split('→')[1].trim()
+    : route.name;
 
   return (
     <div className="route-detail-container">
@@ -95,6 +103,9 @@ const RouteDetail = () => {
             </div>
           </div>
         </div>
+
+        {/* Live Weather for this route's destination */}
+        <WeatherWidget placeName={destinationName} compact />
       </div>
 
       {/* Route Details Grid */}
