@@ -4,6 +4,7 @@ import { Moon, Sunrise, Heart, MoveRight, Navigation, Star, Flame } from 'lucide
 import { categories, bestPicks } from '../data/routeData';
 import WeatherWidget from '../components/WeatherWidget';
 import BestRideNow from '../components/BestRideNow';
+import SmartRouteFinder from '../components/SmartRouteFinder';
 
 const iconMap = {
   Moon: Moon,
@@ -71,6 +72,15 @@ const Home = () => {
           <p className="section-description">Top 3 rides for this time and weather — picked live, right now</p>
         </div>
         <BestRideNow />
+      </section>
+
+      {/* Smart Route Finder Section */}
+      <section className="smart-finder-section">
+        <div className="section-header">
+          <h2 className="section-title">Smart Route Finder</h2>
+          <p className="section-description">Tell us your time and mood — we will find the routes that fit</p>
+        </div>
+        <SmartRouteFinder />
       </section>
 
       {/* Best Picks Section */}
