@@ -2977,3 +2977,82 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* ---- Sticky header: narrow-phone fix (max-width 640px) ---- */
+/* At 540px the brand + Home + Routes + Best Ride pill overflowed and
+   overlapped. On phones the brand itself is the home link, so hide the
+   redundant "Home" text link, shorten the wordmark to "Ride Planner"
+   (font-size: 0 on the name hides the plain "Bangalore " text node while
+   the accent span keeps its own size), and shrink the remaining controls
+   so everything fits on one line without wrapping. */
+@media (max-width: 640px) {
+  .site-header-inner {
+    padding: 10px 12px;
+    gap: 8px;
+    flex-wrap: nowrap;
+  }
+
+  .site-header-brand {
+    gap: 6px;
+    flex-shrink: 1;
+    min-width: 0;
+  }
+
+  .site-header-logo {
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+
+  .site-header-name {
+    font-size: 0;
+    white-space: nowrap;
+    overflow: hidden;
+  }
+
+  .site-header-name-accent {
+    font-size: 15px;
+  }
+
+  .site-header-nav {
+    gap: 6px;
+    flex-shrink: 0;
+    flex-wrap: nowrap;
+  }
+
+  .site-header-nav .site-header-link:first-child {
+    display: none;
+  }
+
+  .site-header-link {
+    padding: 7px 10px;
+    font-size: 13px;
+    white-space: nowrap;
+  }
+
+  .site-header-cta {
+    padding: 7px 12px;
+    font-size: 13px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+}
+
+@media (max-width: 380px) {
+  .site-header-logo {
+    font-size: 18px;
+  }
+
+  .site-header-name-accent {
+    font-size: 14px;
+  }
+
+  .site-header-link {
+    padding: 6px 8px;
+    font-size: 12px;
+  }
+
+  .site-header-cta {
+    padding: 6px 10px;
+    font-size: 12px;
+  }
+}
