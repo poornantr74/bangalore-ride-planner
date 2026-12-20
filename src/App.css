@@ -1678,3 +1678,214 @@
     padding: 20px;
   }
 }
+
+/* Best Ride Right Now — Feature 4 */
+.best-ride-now-section {
+  margin-bottom: 120px;
+}
+
+.best-ride-now {
+  width: 100%;
+}
+
+.best-ride-now-context {
+  font-size: 15px;
+  line-height: 1.6;
+  color: #d0d0d0;
+  margin: 0 0 16px;
+}
+
+.best-ride-now-loading {
+  font-size: 15px;
+  color: #a0a0a0;
+  margin: 0;
+}
+
+.best-ride-now-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+}
+
+.best-ride-now-card {
+  position: relative;
+  padding: 32px;
+  background: linear-gradient(135deg, rgba(255, 87, 34, 0.05) 0%, rgba(255, 87, 34, 0.02) 100%);
+  border: 1px solid rgba(255, 87, 34, 0.2);
+  border-radius: 16px;
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  overflow: hidden;
+}
+
+.best-ride-now-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, rgba(255, 87, 34, 0.15) 0%, transparent 100%);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  z-index: 0;
+}
+
+.best-ride-now-card:hover {
+  transform: translateY(-8px) scale(1.02);
+  border-color: rgba(255, 87, 34, 0.6);
+  box-shadow: 0 12px 40px rgba(255, 87, 34, 0.3);
+}
+
+.best-ride-now-card:hover::before {
+  opacity: 1;
+}
+
+.best-ride-now-rank {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 14px;
+  background: linear-gradient(135deg, #ff5722 0%, #f4511e 100%);
+  border-radius: 50px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 16px;
+  z-index: 1;
+}
+
+.best-ride-now-emoji {
+  font-size: 48px;
+  margin-bottom: 16px;
+  position: relative;
+  z-index: 1;
+}
+
+.best-ride-now-name {
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 16px;
+  line-height: 1.3;
+  position: relative;
+  z-index: 1;
+}
+
+.best-ride-now-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  margin-bottom: 16px;
+  position: relative;
+  z-index: 1;
+}
+
+.best-ride-now-distance {
+  font-size: 18px;
+  font-weight: 700;
+  color: #ff5722;
+}
+
+.best-ride-now-category {
+  font-size: 13px;
+  color: #a0a0a0;
+  font-weight: 500;
+}
+
+.best-ride-now-duration {
+  font-size: 14px;
+  line-height: 1.6;
+  color: #a0a0a0;
+  margin: 0 0 12px;
+  position: relative;
+  z-index: 1;
+}
+
+.best-ride-now-why {
+  font-size: 15px;
+  line-height: 1.6;
+  color: #ffffff;
+  margin: 0 0 20px;
+  position: relative;
+  z-index: 1;
+}
+
+.best-ride-now-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 12px;
+  background: rgba(255, 87, 34, 0.1);
+  border: 1px solid rgba(255, 87, 34, 0.3);
+  border-radius: 10px;
+  color: #ff5722;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  z-index: 1;
+}
+
+.best-ride-now-card:hover .best-ride-now-btn,
+.best-ride-now-wait .best-ride-now-btn:hover {
+  background: linear-gradient(135deg, #ff5722 0%, #f4511e 100%);
+  color: white;
+  transform: translateY(-2px);
+}
+
+.best-ride-now-wait {
+  padding: 32px;
+  background: linear-gradient(135deg, rgba(255, 87, 34, 0.05) 0%, rgba(255, 87, 34, 0.02) 100%);
+  border: 1px solid rgba(255, 87, 34, 0.2);
+  border-radius: 16px;
+  text-align: center;
+}
+
+.best-ride-now-wait-emoji {
+  font-size: 48px;
+  display: block;
+  margin-bottom: 16px;
+}
+
+.best-ride-now-wait-title {
+  font-size: 20px;
+  font-weight: 700;
+  margin: 0 0 12px;
+}
+
+.best-ride-now-wait-text {
+  font-size: 15px;
+  line-height: 1.6;
+  color: #d0d0d0;
+  margin: 0 auto 20px;
+  max-width: 560px;
+}
+
+.best-ride-now-wait .best-ride-now-btn {
+  max-width: 320px;
+  margin: 0 auto;
+}
+
+.best-ride-now-meta {
+  font-size: 13px;
+  line-height: 1.6;
+  color: #666;
+  margin: 16px 0 0;
+}
+
+@media (max-width: 768px) {
+  .best-ride-now-card {
+    padding: 20px;
+  }
+
+  .best-ride-now-wait {
+    padding: 20px;
+  }
+}
