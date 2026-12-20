@@ -535,6 +535,11 @@
 
 .routes-header {
   margin-bottom: 48px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 16px;
 }
 
 .routes-header-content {
@@ -864,6 +869,21 @@
 
 .detail-header {
   margin-bottom: 32px;
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* Home button — same style as the back button, orange accent */
+.home-btn {
+  color: #ff5722;
+  border-color: rgba(255, 87, 34, 0.5);
+}
+
+.home-btn:hover {
+  color: white;
+  background: rgba(255, 87, 34, 0.15);
+  border-color: #ff5722;
 }
 
 .back-button {
