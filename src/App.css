@@ -1237,3 +1237,123 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* Live Weather Widget — Feature 1 */
+.weather-section {
+  margin-bottom: 120px;
+}
+
+.weather-widget {
+  width: 100%;
+}
+
+.weather-card {
+  padding: 32px;
+  background: linear-gradient(135deg, rgba(255, 87, 34, 0.08) 0%, rgba(255, 255, 255, 0.03) 100%);
+  border: 1px solid rgba(255, 87, 34, 0.3);
+  border-radius: 16px;
+}
+
+.weather-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.weather-emoji {
+  font-size: 48px;
+  line-height: 1;
+}
+
+.weather-title {
+  font-size: 22px;
+  font-weight: 700;
+  margin: 0 0 4px;
+  color: #ffffff;
+}
+
+.weather-condition {
+  font-size: 15px;
+  color: #a0a0a0;
+  margin: 0;
+}
+
+.weather-temp {
+  margin-left: auto;
+  font-size: 40px;
+  font-weight: 800;
+  color: #ff5722;
+  line-height: 1;
+}
+
+.weather-details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  padding: 16px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  margin-bottom: 16px;
+  font-size: 15px;
+  color: #d0d0d0;
+}
+
+.weather-recommendation {
+  font-size: 16px;
+  line-height: 1.6;
+  color: #ffffff;
+  margin: 0 0 12px;
+}
+
+.weather-meta {
+  font-size: 13px;
+  color: #666;
+  margin: 0;
+}
+
+.weather-loading {
+  padding: 24px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  color: #a0a0a0;
+  font-size: 15px;
+  margin: 0;
+}
+
+/* Compact version used inside a route hero */
+.weather-widget-compact {
+  margin-top: 32px;
+}
+
+.weather-widget-compact .weather-card {
+  padding: 24px;
+}
+
+.weather-widget-compact .weather-emoji {
+  font-size: 36px;
+}
+
+.weather-widget-compact .weather-title {
+  font-size: 19px;
+}
+
+.weather-widget-compact .weather-temp {
+  font-size: 32px;
+}
+
+@media (max-width: 768px) {
+  .weather-header {
+    flex-wrap: wrap;
+  }
+
+  .weather-temp {
+    margin-left: 0;
+    width: 100%;
+  }
+
+  .weather-card {
+    padding: 24px 20px;
+  }
+}
