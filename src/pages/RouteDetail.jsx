@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import { routes } from '../data/routeData';
 import WeatherWidget from '../components/WeatherWidget';
+import TrafficWidget from '../components/TrafficWidget';
 
 const RouteDetail = () => {
   const { id } = useParams();
@@ -106,6 +107,14 @@ const RouteDetail = () => {
 
         {/* Live Weather for this route's destination */}
         <WeatherWidget placeName={destinationName} compact />
+
+        {/* Current traffic status for this route */}
+        <TrafficWidget
+          routeName={route.name}
+          usualTraffic={route.traffic}
+          bestTime={route.bestTime}
+          mapLink={route.mapLink}
+        />
       </div>
 
       {/* Route Details Grid */}
