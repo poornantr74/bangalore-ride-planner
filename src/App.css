@@ -1357,3 +1357,132 @@
     padding: 24px 20px;
   }
 }
+
+/* Current Traffic Widget — Feature 2 */
+.traffic-widget {
+  width: 100%;
+  margin-top: 24px;
+}
+
+.traffic-card {
+  padding: 24px;
+  background: linear-gradient(135deg, rgba(255, 87, 34, 0.08) 0%, rgba(255, 255, 255, 0.03) 100%);
+  border: 1px solid rgba(255, 87, 34, 0.3);
+  border-radius: 16px;
+}
+
+.traffic-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.traffic-emoji {
+  font-size: 36px;
+  line-height: 1;
+}
+
+.traffic-title {
+  font-size: 19px;
+  font-weight: 700;
+  margin: 0 0 4px;
+  color: #ffffff;
+}
+
+.traffic-time {
+  font-size: 14px;
+  color: #a0a0a0;
+  margin: 0;
+}
+
+.traffic-badge {
+  margin-left: auto;
+  padding: 8px 18px;
+  border-radius: 50px;
+  font-size: 15px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.traffic-heavy {
+  background: rgba(244, 67, 54, 0.15);
+  color: #f44336;
+  border: 1px solid rgba(244, 67, 54, 0.4);
+}
+
+.traffic-moderate {
+  background: rgba(255, 152, 0, 0.15);
+  color: #ff9800;
+  border: 1px solid rgba(255, 152, 0, 0.4);
+}
+
+.traffic-low {
+  background: rgba(76, 175, 80, 0.15);
+  color: #4caf50;
+  border: 1px solid rgba(76, 175, 80, 0.4);
+}
+
+.traffic-note {
+  font-size: 16px;
+  line-height: 1.6;
+  color: #ffffff;
+  margin: 0 0 16px;
+}
+
+.traffic-details {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  margin-bottom: 16px;
+  font-size: 15px;
+  color: #d0d0d0;
+}
+
+.traffic-details strong {
+  color: #ffffff;
+}
+
+.traffic-maps-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 24px;
+  background: rgba(255, 87, 34, 0.1);
+  border: 1px solid rgba(255, 87, 34, 0.3);
+  border-radius: 10px;
+  color: #ff7043;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.traffic-maps-link:hover {
+  background: linear-gradient(135deg, #ff5722 0%, #f4511e 100%);
+  color: #ffffff;
+}
+
+.traffic-meta {
+  font-size: 13px;
+  line-height: 1.6;
+  color: #666;
+  margin: 16px 0 0;
+}
+
+@media (max-width: 768px) {
+  .traffic-header {
+    flex-wrap: wrap;
+  }
+
+  .traffic-badge {
+    margin-left: 0;
+  }
+
+  .traffic-card {
+    padding: 20px;
+  }
+}
