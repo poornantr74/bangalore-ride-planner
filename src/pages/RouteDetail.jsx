@@ -15,6 +15,8 @@ import { routes } from '../data/routeData';
 import WeatherWidget from '../components/WeatherWidget';
 import TrafficWidget from '../components/TrafficWidget';
 import SafetyWidget from '../components/SafetyWidget';
+import FuelCalculator from '../components/FuelCalculator';
+import RouteStops from '../components/RouteStops';
 
 const RouteDetail = () => {
   const { id } = useParams();
@@ -123,6 +125,18 @@ const RouteDetail = () => {
           category={route.category}
           difficulty={route.difficulty}
           bestTime={route.bestTime}
+        />
+
+        {/* Fuel cost calculator for the round trip */}
+        <FuelCalculator distance={route.distance} routeName={route.name} />
+
+        {/* Food & petrol stops — general guidance, not live listings */}
+        <RouteStops
+          routeName={route.name}
+          destination={destinationName}
+          category={route.category}
+          difficulty={route.difficulty}
+          mapLink={route.mapLink}
         />
       </div>
 
