@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { Moon, Sunrise, Heart, MoveRight, Navigation, Star, Flame } from 'lucide-react';
 import { categories, bestPicks } from '../data/routeData';
 import WeatherWidget from '../components/WeatherWidget';
+import BestRideNow from '../components/BestRideNow';
 
 const iconMap = {
   Moon: Moon,
@@ -61,6 +62,15 @@ const Home = () => {
           <p className="section-description">Check the weather right now before you pick a ride</p>
         </div>
         <WeatherWidget placeName="Bangalore" />
+      </section>
+
+      {/* Best Ride Right Now Section */}
+      <section className="best-ride-now-section">
+        <div className="section-header">
+          <h2 className="section-title">Best Ride Right Now</h2>
+          <p className="section-description">Top 3 rides for this time and weather — picked live, right now</p>
+        </div>
+        <BestRideNow />
       </section>
 
       {/* Best Picks Section */}
