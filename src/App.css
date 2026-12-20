@@ -1486,3 +1486,195 @@
     padding: 20px;
   }
 }
+
+/* Is It Safe Now? Widget — Feature 3, with Climate & Eco */
+.safety-widget {
+  width: 100%;
+  margin-top: 24px;
+}
+
+.safety-card {
+  padding: 24px;
+  background: linear-gradient(135deg, rgba(255, 87, 34, 0.08) 0%, rgba(255, 255, 255, 0.03) 100%);
+  border: 1px solid rgba(255, 87, 34, 0.3);
+  border-radius: 16px;
+}
+
+.safety-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.safety-emoji {
+  font-size: 36px;
+  line-height: 1;
+}
+
+.safety-title {
+  font-size: 19px;
+  font-weight: 700;
+  margin: 0 0 4px;
+  color: #ffffff;
+}
+
+.safety-time {
+  font-size: 14px;
+  color: #a0a0a0;
+  margin: 0;
+}
+
+.safety-badge {
+  margin-left: auto;
+  padding: 8px 18px;
+  border-radius: 50px;
+  font-size: 15px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.safety-safe {
+  background: rgba(76, 175, 80, 0.15);
+  color: #4caf50;
+  border: 1px solid rgba(76, 175, 80, 0.4);
+}
+
+.safety-caution {
+  background: rgba(255, 152, 0, 0.15);
+  color: #ff9800;
+  border: 1px solid rgba(255, 152, 0, 0.4);
+}
+
+.safety-avoid {
+  background: rgba(244, 67, 54, 0.15);
+  color: #f44336;
+  border: 1px solid rgba(244, 67, 54, 0.4);
+}
+
+.safety-note {
+  font-size: 16px;
+  line-height: 1.6;
+  color: #ffffff;
+  margin: 0 0 8px;
+}
+
+.safety-weather-note {
+  font-size: 14px;
+  line-height: 1.6;
+  color: #a0a0a0;
+  margin: 0 0 16px;
+}
+
+.safety-tips {
+  padding: 16px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  margin-bottom: 16px;
+}
+
+.safety-tips-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: #ff7043;
+  margin: 0 0 8px;
+}
+
+.safety-tips-list {
+  margin: 0;
+  padding-left: 20px;
+  font-size: 15px;
+  line-height: 1.8;
+  color: #d0d0d0;
+}
+
+.safety-climate {
+  margin-bottom: 16px;
+}
+
+.safety-climate-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: #ff7043;
+  margin: 0 0 8px;
+}
+
+.safety-climate-live {
+  font-size: 15px;
+  line-height: 1.6;
+  color: #ffffff;
+  margin: 0 0 8px;
+}
+
+.safety-climate-meta {
+  font-size: 13px;
+  color: #666;
+  margin: 0 0 12px;
+}
+
+.safety-climate-season {
+  font-size: 15px;
+  line-height: 1.6;
+  color: #d0d0d0;
+  margin: 0 0 8px;
+}
+
+.safety-climate-line {
+  font-size: 15px;
+  line-height: 1.6;
+  color: #d0d0d0;
+  margin: 0 0 8px;
+}
+
+.safety-aqi-badge {
+  padding: 2px 10px;
+  border-radius: 50px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.safety-aqi-good {
+  background: rgba(76, 175, 80, 0.15);
+  color: #4caf50;
+  border: 1px solid rgba(76, 175, 80, 0.4);
+}
+
+.safety-aqi-moderate {
+  background: rgba(255, 152, 0, 0.15);
+  color: #ff9800;
+  border: 1px solid rgba(255, 152, 0, 0.4);
+}
+
+.safety-aqi-unhealthy {
+  background: rgba(244, 67, 54, 0.15);
+  color: #f44336;
+  border: 1px solid rgba(244, 67, 54, 0.4);
+}
+
+.safety-eco {
+  font-size: 15px;
+  line-height: 1.6;
+  color: #d0d0d0;
+  margin: 0;
+}
+
+.safety-meta {
+  font-size: 13px;
+  line-height: 1.6;
+  color: #666;
+  margin: 16px 0 0;
+}
+
+@media (max-width: 768px) {
+  .safety-header {
+    flex-wrap: wrap;
+  }
+
+  .safety-badge {
+    margin-left: 0;
+  }
+
+  .safety-card {
+    padding: 20px;
+  }
+}
