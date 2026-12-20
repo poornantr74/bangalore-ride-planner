@@ -47,23 +47,22 @@ const DIFFICULTY_OPTIONS = [
 function SmartRouteFinder() {
   const navigate = useNavigate();
 
-  // Draft filters (what the rider is picking) vs applied filters (what the
-  // results below are showing). Default applied: 3 hours, Any, Any.
-  const [draftTime, setDraftTime] = useState(3);
-  const [draftKind, setDraftKind] = useState('Any');
-  const [draftDifficulty, setDraftDifficulty] = useState('Any');
-  const [applied, setApplied] = useState({ time: 3, kind: 'Any', difficulty: 'Any' });
-  const [hasSearched, setHasSearched] = useState(false);
+  // Single live state: results update instantly whenever any filter is
+  // tapped — there is no separate staging state and no Find button.
+  // Default: 3 hours, Any ride, Any level.
+  const [time, setTime] = useState(3);
+  const [kind, setKind] = useState('Any');
+  const [difficulty, setDifficulty] = useState('Any');
 
   const results = useMemo(() => {
     const matched = routes.filter((route) => {
-      if (applied.time !== null && parseDurationHours(route.duration) > applied.time) {
+      if (time !== null && parseDurationHours(route.duration) > time) {
         return false;
       }
-      if (applied.kind !== 'Any' && !(route.category || []).includes(applied.kind)) {
+      if (kind !== 'Any' && !(route.category || []).includes(kind)) {
         return false;
       }
-      if (applied.difficulty !== 'Any' && route.difficulty !== applied.difficulty) {
+      if (difficulty !== 'Any' && route.difficulty !== difficulty) {
         return false;
       }
       return true;
@@ -71,17 +70,18 @@ function SmartRouteFinder() {
     // Shortest first — most useful when the rider's time is limited.
     matched.sort((a, b) => parseDurationHours(a.duration) - parseDurationHours(b.duration));
     return matched;
-  }, [applied]);
+  }, [time, kind, difficulty]);
 
   const visible = results.slice(0, 6);
 
-  const handleFind = () => {
-    setApplied({ time: draftTime, kind: draftKind, difficulty: draftDifficulty });
-    setHasSearched(true);
+  const handleReset = () => {
+    setTime(null);
+    setKind('Any');
+    setDifficulty('Any');
   };
 
-  const appliedTimeLabel =
-    applied.time === null ? '5+ hours' : `${applied.time} hour${applied.time > 1 ? 's' : ''}`;
+  const timeLabel =
+    time === null ? '5+ hours' : `${time} hour${time > 1 ? 's' : ''}`;
 
   return (
     <div className="smart-finder">
@@ -93,8 +93,8 @@ function SmartRouteFinder() {
               <button
                 key={option.label}
                 type="button"
-                className={`smart-finder-btn${draftTime === option.value ? ' smart-finder-btn-selected' : ''}`}
-                onClick={() => setDraftTime(option.value)}
+                className={`smart-finder-btn${time === option.value ? ' smart-finder-btn-selected' : ''}`}
+                onClick={() => setTime(option.value)}
               >
                 {option.label}
               </button>
@@ -109,8 +109,8 @@ function SmartRouteFinder() {
               <button
                 key={option.value}
                 type="button"
-                className={`smart-finder-btn${draftKind === option.value ? ' smart-finder-btn-selected' : ''}`}
-                onClick={() => setDraftKind(option.value)}
+                className={`smart-finder-btn${kind === option.value ? ' smart-finder-btn-selected' : ''}`}
+                onClick={() => setKind(option.value)}
               >
                 {option.label}
               </button>
@@ -125,24 +125,20 @@ function SmartRouteFinder() {
               <button
                 key={option.value}
                 type="button"
-                className={`smart-finder-btn${draftDifficulty === option.value ? ' smart-finder-btn-selected' : ''}`}
-                onClick={() => setDraftDifficulty(option.value)}
+                className={`smart-finder-btn${difficulty === option.value ? ' smart-finder-btn-selected' : ''}`}
+                onClick={() => setDifficulty(option.value)}
               >
                 {option.label}
               </button>
             ))}
           </div>
         </div>
-
-        <button type="button" className="smart-finder-find" onClick={handleFind}>
-          🔍 Find routes
-        </button>
       </div>
 
       <p className="smart-finder-summary">
         {results.length > 0
-          ? `Showing ${visible.length} of ${results.length} route${results.length > 1 ? 's' : ''} that fit ${appliedTimeLabel}${applied.kind !== 'Any' ? ` • ${applied.kind}` : ''}${applied.difficulty !== 'Any' ? ` • ${applied.difficulty}` : ''}`
-          : `No routes fit ${appliedTimeLabel}${applied.kind !== 'Any' ? ` • ${applied.kind}` : ''}${applied.difficulty !== 'Any' ? ` • ${applied.difficulty}` : ''}`}
+          ? `Showing ${visible.length} of ${results.length} route${results.length > 1 ? 's' : ''} that fit ${timeLabel}${kind !== 'Any' ? ` • ${kind}` : ''}${difficulty !== 'Any' ? ` • ${difficulty}` : ''}`
+          : `No routes fit ${timeLabel}${kind !== 'Any' ? ` • ${kind}` : ''}${difficulty !== 'Any' ? ` • ${difficulty}` : ''}`}
       </p>
 
       {results.length === 0 ? (
@@ -150,18 +146,12 @@ function SmartRouteFinder() {
           <p className="smart-finder-empty-title">😕 No route fits those filters yet</p>
           <p className="smart-finder-empty-text">
             Try more time (5+ hours shows every route), pick “Any ride”, or pick
-            “Any level” — then tap Find routes again.
+            “Any level” — results update instantly as you tap.
           </p>
           <button
             type="button"
             className="smart-finder-reset"
-            onClick={() => {
-              setDraftTime(null);
-              setDraftKind('Any');
-              setDraftDifficulty('Any');
-              setApplied({ time: null, kind: 'Any', difficulty: 'Any' });
-              setHasSearched(true);
-            }}
+            onClick={handleReset}
           >
             Show all routes
           </button>
@@ -196,9 +186,9 @@ function SmartRouteFinder() {
       )}
 
       <p className="smart-finder-meta">
-        {hasSearched ? 'Results updated for your filters. ' : ''}
-        Durations are the route&apos;s usual time from the route data — check the
-        live weather and traffic on the route page before you ride.
+        Results update instantly as you tap a filter. Durations are the
+        route&apos;s usual time from the route data — check the live weather
+        and traffic on the route page before you ride.
       </p>
     </div>
   );
