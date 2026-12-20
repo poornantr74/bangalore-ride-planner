@@ -70,27 +70,36 @@ const WeatherWidget = ({ placeName = 'Bangalore', compact = false }) => {
 
   useEffect(() => {
     let cancelled = false;
-    const controller = new AbortController();
+    let controller = new AbortController();
 
-    fetch(WEATHER_URL, { signal: controller.signal })
-      .then((res) => {
-        if (!res.ok) throw new Error('Weather request failed');
-        return res.json();
-      })
-      .then((data) => {
-        if (cancelled) return;
-        if (!data || !data.current) throw new Error('No weather data');
-        setWeather(data.current);
-        setLoading(false);
-      })
-      .catch((err) => {
-        if (cancelled || err.name === 'AbortError') return;
-        setError(true);
-        setLoading(false);
-      });
+    const loadWeather = () => {
+      controller = new AbortController();
+      fetch(WEATHER_URL, { signal: controller.signal })
+        .then((res) => {
+          if (!res.ok) throw new Error('Weather request failed');
+          return res.json();
+        })
+        .then((data) => {
+          if (cancelled) return;
+          if (!data || !data.current) throw new Error('No weather data');
+          setWeather(data.current);
+          setError(false);
+          setLoading(false);
+        })
+        .catch((err) => {
+          if (cancelled || err.name === 'AbortError') return;
+          setError(true);
+          setLoading(false);
+        });
+    };
+
+    loadWeather();
+    // Auto-update every 15 minutes while the page stays open.
+    const intervalId = setInterval(loadWeather, 15 * 60 * 1000);
 
     return () => {
       cancelled = true;
+      clearInterval(intervalId);
       controller.abort();
     };
   }, []);
@@ -147,7 +156,7 @@ const WeatherWidget = ({ placeName = 'Bangalore', compact = false }) => {
         <p className="weather-recommendation">{recommendation}</p>
 
         <p className="weather-meta">
-          Live weather • Open-Meteo
+          Live weather • Open-Meteo • Auto-updates every 15 min
           {updated ? ` • Updated ${updated} IST` : ''}
           {placeName !== 'Bangalore'
             ? ' • Bangalore-area weather'
