@@ -53,9 +53,25 @@ const RouteList = () => {
       {/* Header */}
       <div className="routes-header">
         <div className="routes-header-content">
+          <p className="routes-kicker">🏍️ 50 Curated Rides • Bangalore</p>
           <h1 className="routes-title">Discover Routes</h1>
+          <p className="routes-tagline">
+            Sunrise climbs, night cruises, couple escapes — pick your ride,
+            we&apos;ll show you the way.
+          </p>
           <p className="routes-subtitle">
-            {filteredRoutes.length} route{filteredRoutes.length !== 1 ? 's' : ''} available
+            <span className="routes-count-pill">
+              {filteredRoutes.length} of {routes.length} routes
+            </span>
+            {searchTerm && (
+              <button
+                type="button"
+                className="routes-clear-search"
+                onClick={() => setSearchTerm('')}
+              >
+                ✕ Clear “{searchTerm}”
+              </button>
+            )}
           </p>
         </div>
         <button onClick={() => navigate('/')} className="back-button home-btn">
@@ -126,6 +142,14 @@ const RouteList = () => {
               <h3 className="route-card-title">{route.name}</h3>
               <p className="route-card-description">{route.whyThisRide || route.description}</p>
 
+              <div className="route-card-pills">
+                <span className="route-pill">📍 {route.distance}</span>
+                <span className="route-pill">⏱️ {route.duration}</span>
+                <span className={`route-pill route-pill-${route.difficulty.toLowerCase()}`}>
+                  {route.difficulty}
+                </span>
+              </div>
+
               <div className="route-card-info">
                 <div className="info-item">
                   <MapPin size={18} />
@@ -147,7 +171,7 @@ const RouteList = () => {
                   <span className="best-time-value">{route.bestTime}</span>
                 </div>
                 <button className="view-details-btn">
-                  View Details
+                  View Route →
                   <ChevronRight size={18} />
                 </button>
               </div>
@@ -159,6 +183,16 @@ const RouteList = () => {
           <Search size={48} />
           <h3>No routes found</h3>
           <p>Try adjusting your search or filter criteria</p>
+          <button
+            type="button"
+            className="routes-clear-search routes-show-all"
+            onClick={() => {
+              setSearchTerm('');
+              setSelectedCategory('All');
+            }}
+          >
+            Show all 50 routes
+          </button>
         </div>
       )}
     </div>

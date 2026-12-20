@@ -1,16 +1,17 @@
 import React from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import { 
-  ArrowLeft, 
+import {
+  ArrowLeft,
   Home,
-  MapPin, 
-  Clock, 
-  TrendingUp, 
-  Navigation, 
+  MapPin,
+  Clock,
+  TrendingUp,
+  Navigation,
   Map,
   Car,
   AlertCircle,
-  Star
+  Star,
+  ExternalLink
 } from 'lucide-react';
 import { routes } from '../data/routeData';
 import WeatherWidget from '../components/WeatherWidget';
@@ -80,6 +81,45 @@ const RouteDetail = () => {
             ))}
           </div>
           <h1 className="route-detail-title">{route.name}</h1>
+
+          {/* Smart pills — the ride at a glance */}
+          <div className="route-hero-pills">
+            <span className="route-hero-pill">
+              <MapPin size={16} /> {route.distance}
+            </span>
+            <span className="route-hero-pill">
+              <Clock size={16} /> {route.duration}
+            </span>
+            <span className={`route-hero-pill route-hero-pill-${route.difficulty.toLowerCase()}`}>
+              <TrendingUp size={16} /> {route.difficulty}
+            </span>
+            <span className="route-hero-pill route-hero-pill-best">
+              🌅 Best {route.bestTime}
+            </span>
+          </div>
+
+          {/* Smart actions — one tap to Home, Routes or Google Maps */}
+          <div className="route-hero-actions">
+            <a
+              href={route.mapLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hero-map-btn"
+            >
+              <Map size={20} />
+              Open in Google Maps
+              <ExternalLink size={16} />
+            </a>
+            <button onClick={() => navigate('/routes')} className="back-button">
+              <ArrowLeft size={18} />
+              <span>All Routes</span>
+            </button>
+            <button onClick={() => navigate('/')} className="back-button home-btn">
+              <Home size={18} />
+              <span>Home</span>
+            </button>
+          </div>
+
           <p className="route-detail-description">{route.description}</p>
           
           {route.whyThisRide && (
