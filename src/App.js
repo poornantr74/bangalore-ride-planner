@@ -1,6 +1,6 @@
 import "@/App.css";
 import { useEffect } from "react";
-import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
+import { BrowserRouter, Routes, Route, useLocation, useNavigate, Link } from "react-router-dom";
 import Home from "./pages/Home";
 import RouteList from "./pages/RouteList";
 import RouteDetail from "./pages/RouteDetail";
@@ -15,11 +15,51 @@ function ScrollToTop() {
   return null;
 }
 
+// Sticky top header: brand on the left, smart buttons on the right.
+function SiteHeader() {
+  const navigate = useNavigate();
+  const { pathname } = useLocation();
+
+  const goToBestRide = () => {
+    const scroll = () => {
+      document.getElementById('best-ride')?.scrollIntoView({ behavior: 'smooth' });
+    };
+    if (pathname === '/') {
+      scroll();
+    } else {
+      navigate('/');
+      // Home mounts after navigation; scroll once it is there.
+      setTimeout(scroll, 350);
+    }
+  };
+
+  return (
+    <header className="site-header">
+      <div className="site-header-inner">
+        <Link to="/" className="site-header-brand">
+          <span className="site-header-logo">🏍️</span>
+          <span className="site-header-name">
+            Bangalore <span className="site-header-name-accent">Ride Planner</span>
+          </span>
+        </Link>
+        <nav className="site-header-nav">
+          <Link to="/" className="site-header-link">Home</Link>
+          <Link to="/routes" className="site-header-link">Routes</Link>
+          <button type="button" className="site-header-cta" onClick={goToBestRide}>
+            Best Ride ↓
+          </button>
+        </nav>
+      </div>
+    </header>
+  );
+}
+
 function App() {
   return (
     <div className="App">
       <BrowserRouter>
         <ScrollToTop />
+        <SiteHeader />
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/routes" element={<RouteList />} />
