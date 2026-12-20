@@ -14,6 +14,7 @@ import {
 import { routes } from '../data/routeData';
 import WeatherWidget from '../components/WeatherWidget';
 import TrafficWidget from '../components/TrafficWidget';
+import SafetyWidget from '../components/SafetyWidget';
 
 const RouteDetail = () => {
   const { id } = useParams();
@@ -114,6 +115,14 @@ const RouteDetail = () => {
           usualTraffic={route.traffic}
           bestTime={route.bestTime}
           mapLink={route.mapLink}
+        />
+
+        {/* Is it safe right now? + climate & eco */}
+        <SafetyWidget
+          routeName={route.name}
+          category={route.category}
+          difficulty={route.difficulty}
+          bestTime={route.bestTime}
         />
       </div>
 
