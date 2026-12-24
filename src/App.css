@@ -2432,6 +2432,14 @@
   line-height: 1;
 }
 
+.site-header-logo-img {
+  height: 44px;
+  width: 44px;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+}
+
 .site-header-name {
   font-size: 19px;
   font-weight: 800;
