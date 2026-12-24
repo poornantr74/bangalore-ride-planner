@@ -27,6 +27,7 @@ export const routes = [
   {
     id: 2,
     name: "Hebbal → Skandagiri",
+    image: "/route-images/route-2-skandagiri.webp",
     distance: "68 km",
     duration: "2.5 hours",
     difficulty: "Moderate",
@@ -48,6 +49,7 @@ export const routes = [
   {
     id: 3,
     name: "Whitefield → Nandi Hills",
+    image: "/route-images/route-3-nandi-hills-whitefield.webp",
     distance: "55 km",
     duration: "2 hours",
     difficulty: "Moderate",
@@ -69,6 +71,7 @@ export const routes = [
   {
     id: 4,
     name: "Bangalore → Savandurga",
+    image: "/route-images/route-4-savandurga.webp",
     distance: "60 km",
     duration: "2 hours",
     difficulty: "Moderate",
@@ -90,6 +93,7 @@ export const routes = [
   {
     id: 5,
     name: "Bannerghatta → Ragihalli",
+    image: "/route-images/route-5-ragihalli.webp",
     distance: "40 km",
     duration: "1.5 hours",
     difficulty: "Easy",
@@ -111,6 +115,7 @@ export const routes = [
   {
     id: 6,
     name: "Yelahanka → Lepakshi",
+    image: "/route-images/route-6-lepakshi.webp",
     distance: "120 km",
     duration: "3 hours",
     difficulty: "Moderate",
@@ -132,6 +137,7 @@ export const routes = [
   {
     id: 7,
     name: "Koramangala → Anthargange",
+    image: "/route-images/route-7-anthargange.webp",
     distance: "70 km",
     duration: "2.5 hours",
     difficulty: "Moderate",
@@ -153,6 +159,7 @@ export const routes = [
   {
     id: 8,
     name: "Indiranagar → Big Banyan Tree",
+    image: "/route-images/route-8-big-banyan-tree.webp",
     distance: "28 km",
     duration: "1 hour",
     difficulty: "Easy",
@@ -174,6 +181,7 @@ export const routes = [
   {
     id: 9,
     name: "Hennur → Avalabetta",
+    image: "/route-images/route-9-avalabetta.webp",
     distance: "85 km",
     duration: "2.5 hours",
     difficulty: "Moderate",
@@ -195,6 +203,7 @@ export const routes = [
   {
     id: 10,
     name: "Jayanagar → Shivagange",
+    image: "/route-images/route-10-shivagange.webp",
     distance: "54 km",
     duration: "2 hours",
     difficulty: "Moderate",
