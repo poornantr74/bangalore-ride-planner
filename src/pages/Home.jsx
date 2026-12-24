@@ -153,8 +153,8 @@ const Home = () => {
           </div>
           <div className="why-strip-card">
             <div className="why-strip-icon"><CloudSun size={28} /></div>
-            <h3 className="why-strip-title">Live Weather, Traffic &amp; Safety</h3>
-            <p className="why-strip-text">Check the weather, traffic and whether it is safe to ride right now — before you start.</p>
+            <h3 className="why-strip-title">Live Weather, Traffic Guide &amp; Safety</h3>
+            <p className="why-strip-text">Check the live weather, a traffic guide based on the time of day, and whether it is safe to ride right now — before you start.</p>
           </div>
           <div className="why-strip-card">
             <div className="why-strip-icon"><Fuel size={28} /></div>
