@@ -83,7 +83,7 @@ const TrafficWidget = ({ routeName, usualTraffic, bestTime, mapLink }) => {
         <div className="traffic-header">
           <span className="traffic-emoji">{status.emoji}</span>
           <div>
-            <h3 className="traffic-title">Traffic Now — {routeName}</h3>
+            <h3 className="traffic-title">Traffic Guide — {routeName}</h3>
             <p className="traffic-time">
               {now.timeText ? `Bangalore time ${now.timeText} IST` : 'Bangalore time now'}
             </p>
