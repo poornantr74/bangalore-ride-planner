@@ -914,6 +914,14 @@
   border-radius: 20px;
   margin-bottom: 48px;
 }
+.route-hero-image {
+  width: 100%;
+  max-height: 420px;
+  object-fit: cover;
+  border-radius: 16px;
+  display: block;
+  margin-bottom: 24px;
+}
 
 .route-emoji-large {
   font-size: 72px;
