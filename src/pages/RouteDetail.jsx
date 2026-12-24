@@ -71,12 +71,17 @@ const RouteDetail = () => {
         </button>
       </div>
 
+    
       {/* Route Hero */}
       <div className="route-hero">
+        {route.image && (
+      <img src={route.image} alt={route.name} className="route-hero-image" />
+          )}
         <div className="route-hero-content">
           <div className="route-emoji-large">{route.emoji}</div>
           <div className="route-categories-detail">
             {route.category.map((cat, idx) => (
+    
               <span key={idx} className="route-tag-detail">{cat}</span>
             ))}
           </div>
@@ -84,6 +89,7 @@ const RouteDetail = () => {
 
           {/* Smart pills — the ride at a glance */}
           <div className="route-hero-pills">
+            
             <span className="route-hero-pill">
               <MapPin size={16} /> {route.distance}
             </span>
