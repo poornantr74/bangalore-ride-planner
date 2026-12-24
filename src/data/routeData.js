@@ -9,6 +9,7 @@ export const routes = [
     bestTime: "4:30 AM - 7:00 AM",
     category: ["Sunrise rides"],
     emoji: "🌄",
+    image: "/route-images/route-1-nandi-hills.webp",
     description: "The most iconic sunrise ride from Bangalore. Experience breathtaking views from 1,478m above sea level. The climb is challenging but rewarding with stunning valley views.",
     whyThisRide: "Perfect sunrise spot, challenging climb, ancient temples, and the best filter coffee at the top.",
     stops: [
