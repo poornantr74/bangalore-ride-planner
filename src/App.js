@@ -37,7 +37,7 @@ function SiteHeader() {
     <header className="site-header">
       <div className="site-header-inner">
         <Link to="/" className="site-header-brand">
-          <span className="site-header-logo">🏍️</span>
+<img src="/logo-mark.png" alt="Bangalore Ride Planner logo" className="site-header-logo-img" />
           <span className="site-header-name">
             Bangalore <span className="site-header-name-accent">Ride Planner</span>
           </span>
