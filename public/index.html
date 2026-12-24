@@ -12,30 +12,51 @@
 <!-- Google Site Verification -->
 <meta name="google-site-verification" content="google9e2bb776cc96fb1e.html" />
 
-<!-- Canonical URL -->
+<!-- Canonical URL (default: homepage; updated per page by the script below) -->
 <link rel="canonical" href="https://www.bangalorerideplanner.com/" />
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Per-page canonical: this is a single-page app, so one static tag would make
+     every route look like a duplicate of the homepage to Google. This script
+     points the canonical at the actual page URL (no trailing slash) on load
+     and on every client-side route change, so /routes and /routes/1 etc.
+     are indexed as their own pages. -->
+<script>
+  (function () {
+    var BASE = "https://www.bangalorerideplanner.com";
+    function updateCanonical() {
+      var path = window.location.pathname.replace(/\/+$/, "") || "/";
+      var link = document.querySelector('link[rel="canonical"]');
+      if (link) link.setAttribute("href", BASE + path);
+    }
+    updateCanonical();
+    window.addEventListener("popstate", updateCanonical);
+    ["pushState", "replaceState"].forEach(function (fn) {
+      var orig = history[fn];
+      history[fn] = function () {
+        var r = orig.apply(this, arguments);
+        updateCanonical();
+        return r;
+      };
+    });
+  })();
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 
 <!-- 🔥 Google Analytics (FINAL FIXED) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-72YFC9LXVN"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-1Q1HKF6KJK"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   
   gtag('js', new Date());
-
-  gtag('config', 'G-72YFC9LXVN', {
-    page_path: window.location.pathname,
-  });
+  gtag('config', 'G-1Q1HKF6KJK');
 </script>
 
 </head>
-
 <body>
-
-<div id="root"></div>
-
+  <div id="root"></div>
+  <script type="module" src="/src/main.jsx"></script>
 </body>
 </html>
