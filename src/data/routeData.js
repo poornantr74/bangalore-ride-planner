@@ -225,6 +225,7 @@ export const routes = [
   {
     id: 11,
     name: "Electronic City → Mekedatu",
+    image: "/route-images/route-11-mekedatu.webp",
     distance: "98 km",
     duration: "3 hours",
     difficulty: "Moderate",
@@ -246,6 +247,7 @@ export const routes = [
   {
     id: 12,
     name: "Marathahalli → Makalidurga",
+    image: "/route-images/route-12-makalidurga.webp",
     distance: "60 km",
     duration: "2 hours",
     difficulty: "Easy",
@@ -267,6 +269,7 @@ export const routes = [
   {
     id: 13,
     name: "Ulsoor → Hesaraghatta Lake",
+    image: "/route-images/route-13-hesaraghatta-lake.webp",
     distance: "32 km",
     duration: "1 hour",
     difficulty: "Easy",
@@ -288,6 +291,7 @@ export const routes = [
   {
     id: 14,
     name: "Kalyan Nagar → Nrityagram",
+    image: "/route-images/route-14-nrityagram.webp",
     distance: "35 km",
     duration: "1.5 hours",
     difficulty: "Easy",
@@ -309,6 +313,7 @@ export const routes = [
   {
     id: 15,
     name: "BTM Layout → Turahalli Forest",
+    image: "/route-images/route-15-turahalli-forest.webp",
     distance: "18 km",
     duration: "45 minutes",
     difficulty: "Easy",
@@ -332,6 +337,7 @@ export const routes = [
   {
     id: 16,
     name: "Bangalore → Mysore",
+    image: "/route-images/route-16-mysore.webp",
     distance: "150 km",
     duration: "4 hours",
     difficulty: "Easy",
@@ -354,6 +360,7 @@ export const routes = [
   {
     id: 17,
     name: "Bangalore → Coorg",
+    image: "/route-images/route-17-coorg.webp",
     distance: "270 km",
     duration: "6-7 hours",
     difficulty: "Moderate",
@@ -376,6 +383,7 @@ export const routes = [
   {
     id: 18,
     name: "Bangalore → Chikmagalur",
+    image: "/route-images/route-18-chikmagalur.webp",
     distance: "245 km",
     duration: "5-6 hours",
     difficulty: "Moderate",
@@ -397,6 +405,7 @@ export const routes = [
   {
     id: 19,
     name: "Bangalore → Gokarna",
+    image: "/route-images/route-19-gokarna.webp",
     distance: "485 km",
     duration: "10-11 hours",
     difficulty: "Hard",
@@ -419,6 +428,7 @@ export const routes = [
   {
     id: 20,
     name: "Bangalore → Ooty",
+    image: "/route-images/route-20-ooty.webp",
     distance: "280 km",
     duration: "6-7 hours",
     difficulty: "Moderate",
@@ -441,6 +451,7 @@ export const routes = [
   {
     id: 21,
     name: "Bangalore → Wayanad",
+    image: "/route-images/route-21-wayanad.webp",
     distance: "280 km",
     duration: "6-7 hours",
     difficulty: "Moderate",
@@ -463,6 +474,7 @@ export const routes = [
   {
     id: 22,
     name: "Bangalore → Hampi",
+    image: "/route-images/route-22-hampi.webp",
     distance: "340 km",
     duration: "7-8 hours",
     difficulty: "Moderate",
@@ -485,6 +497,7 @@ export const routes = [
   {
     id: 23,
     name: "Bangalore → Kabini",
+    image: "/route-images/route-23-kabini.webp",
     distance: "220 km",
     duration: "5 hours",
     difficulty: "Easy",
@@ -506,6 +519,7 @@ export const routes = [
   {
     id: 24,
     name: "Bangalore → Yercaud",
+    image: "/route-images/route-24-yercaud.webp",
     distance: "230 km",
     duration: "5-6 hours",
     difficulty: "Moderate",
@@ -528,6 +542,7 @@ export const routes = [
   {
     id: 25,
     name: "Bangalore → Pondicherry",
+    image: "/route-images/route-25-pondicherry.webp",
     distance: "310 km",
     duration: "6-7 hours",
     difficulty: "Easy",
@@ -550,6 +565,7 @@ export const routes = [
   {
     id: 26,
     name: "Bangalore → Munnar",
+    image: "/route-images/route-26-munnar.webp",
     distance: "470 km",
     duration: "10-11 hours",
     difficulty: "Hard",
@@ -572,6 +588,7 @@ export const routes = [
   {
     id: 27,
     name: "Bangalore → BR Hills",
+    image: "/route-images/route-27-br-hills.webp",
     distance: "180 km",
     duration: "4-5 hours",
     difficulty: "Moderate",
@@ -594,6 +611,7 @@ export const routes = [
   {
     id: 28,
     name: "Bangalore → Belur & Halebidu",
+    image: "/route-images/route-28-belur-halebidu.webp",
     distance: "220 km",
     duration: "5 hours",
     difficulty: "Easy",
@@ -616,6 +634,7 @@ export const routes = [
   {
     id: 29,
     name: "Bangalore → Hogenakkal Falls",
+    image: "/route-images/route-29-hogenakkal-falls.webp",
     distance: "180 km",
     duration: "4 hours",
     difficulty: "Easy",
@@ -638,6 +657,7 @@ export const routes = [
   {
     id: 30,
     name: "Bangalore → Jog Falls",
+    image: "/route-images/route-30-jog-falls.webp",
     distance: "400 km",
     duration: "8-9 hours",
     difficulty: "Hard",
