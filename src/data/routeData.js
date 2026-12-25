@@ -682,6 +682,7 @@ export const routes = [
   {
     id: 31,
     name: "Hebbal → Airport Night Ride",
+    image: "/route-images/route-31-airport-night.webp",
     distance: "40 km",
     duration: "1.5 hours",
     difficulty: "Easy",
@@ -703,6 +704,7 @@ export const routes = [
   {
     id: 32,
     name: "NICE Road Full Loop",
+    image: "/route-images/route-32-nice-road-loop.webp",
     distance: "42 km",
     duration: "1.5 hours",
     difficulty: "Easy",
@@ -724,6 +726,7 @@ export const routes = [
   {
     id: 33,
     name: "Cubbon Park Circuit",
+    image: "/route-images/route-33-cubbon-park-circuit.webp",
     distance: "12 km",
     duration: "45 minutes",
     difficulty: "Easy",
@@ -745,6 +748,7 @@ export const routes = [
   {
     id: 34,
     name: "Outer Ring Road → Marathahalli",
+    image: "/route-images/route-34-orr-marathahalli.webp",
     distance: "35 km",
     duration: "1.5 hours",
     difficulty: "Easy",
@@ -766,6 +770,7 @@ export const routes = [
   {
     id: 35,
     name: "Brigade Road Night Cruise",
+    image: "/route-images/route-35-brigade-road-night.webp",
     distance: "8 km",
     duration: "30 minutes",
     difficulty: "Easy",
@@ -787,6 +792,7 @@ export const routes = [
   {
     id: 36,
     name: "Bannerghatta Road Night Ride",
+    image: "/route-images/route-36-bannerghatta-night.webp",
     distance: "25 km",
     duration: "1 hour",
     difficulty: "Easy",
@@ -808,6 +814,7 @@ export const routes = [
   {
     id: 37,
     name: "Hennur → Manyata Tech Park",
+    image: "/route-images/route-37-manyata-tech-park.webp",
     distance: "18 km",
     duration: "45 minutes",
     difficulty: "Easy",
@@ -829,6 +836,7 @@ export const routes = [
   {
     id: 38,
     name: "Sarjapur Road Loop",
+    image: "/route-images/route-38-sarjapur-loop.webp",
     distance: "30 km",
     duration: "1.5 hours",
     difficulty: "Easy",
@@ -850,6 +858,7 @@ export const routes = [
   {
     id: 39,
     name: "Mysore Road → Kengeri",
+    image: "/route-images/route-39-kengeri.webp",
     distance: "22 km",
     duration: "1 hour",
     difficulty: "Easy",
@@ -871,6 +880,7 @@ export const routes = [
   {
     id: 40,
     name: "Whitefield → KR Puram Loop",
+    image: "/route-images/route-40-kr-puram-loop.webp",
     distance: "20 km",
     duration: "1 hour",
     difficulty: "Easy",
@@ -894,6 +904,7 @@ export const routes = [
   {
     id: 41,
     name: "Bangalore → Ramanagara",
+    image: "/route-images/route-41-ramanagara.webp",
     distance: "50 km",
     duration: "1.5 hours",
     difficulty: "Easy",
@@ -915,6 +926,7 @@ export const routes = [
   {
     id: 42,
     name: "Lalbagh → Cubbon Park Loop",
+    image: "/route-images/route-42-lalbagh-cubbon.webp",
     distance: "10 km",
     duration: "45 minutes",
     difficulty: "Easy",
@@ -936,6 +948,7 @@ export const routes = [
   {
     id: 43,
     name: "Kanakapura Road → Mekedatu",
+    image: "/route-images/route-43-mekedatu-couple.webp",
     distance: "90 km",
     duration: "2.5 hours",
     difficulty: "Easy",
@@ -958,6 +971,7 @@ export const routes = [
   {
     id: 44,
     name: "Ulsoor Lake → Sankey Tank",
+    image: "/route-images/route-44-ulsoor-sankey.webp",
     distance: "12 km",
     duration: "45 minutes",
     difficulty: "Easy",
@@ -979,6 +993,7 @@ export const routes = [
   {
     id: 45,
     name: "Nandi Hills → Grover Vineyards",
+    image: "/route-images/route-45-grover-vineyards.webp",
     distance: "35 km",
     duration: "1 hour",
     difficulty: "Easy",
@@ -1000,6 +1015,7 @@ export const routes = [
   {
     id: 46,
     name: "Kanakpura → Bheemeshwari",
+    image: "/route-images/route-46-bheemeshwari.webp",
     distance: "100 km",
     duration: "3 hours",
     difficulty: "Moderate",
@@ -1022,6 +1038,7 @@ export const routes = [
   {
     id: 47,
     name: "Hosur → Kelavarapalli Reservoir",
+    image: "/route-images/route-47-kelavarapalli.webp",
     distance: "35 km",
     duration: "1 hour",
     difficulty: "Easy",
@@ -1043,6 +1060,7 @@ export const routes = [
   {
     id: 48,
     name: "Hebbal Lake → Nagavara Lake",
+    image: "/route-images/route-48-hebbal-nagavara-lakes.webp",
     distance: "8 km",
     duration: "30 minutes",
     difficulty: "Easy",
@@ -1064,6 +1082,7 @@ export const routes = [
   {
     id: 49,
     name: "Jayanagar → Thippagondanahalli",
+    image: "/route-images/route-49-tg-halli.webp",
     distance: "45 km",
     duration: "1.5 hours",
     difficulty: "Easy",
@@ -1085,6 +1104,7 @@ export const routes = [
   {
     id: 50,
     name: "Indiranagar → Nrityagram & Art of Living",
+    image: "/route-images/route-50-nrityagram-art-of-living.webp",
     distance: "40 km",
     duration: "1.5 hours",
     difficulty: "Easy",
