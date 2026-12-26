@@ -112,7 +112,7 @@ export default function SunriseCountdown() {
   return (
     <section className="sunrise-countdown" aria-label="Sunrise and sunset countdown">
       <h2 className="sunrise-countdown-title">
-        {isSunrise ? "\u2600\uFE0F Chase the Sunrise" : "\uD83C\uDF07 Golden Hour Ahead"}
+        {isSunrise ? "☀️ Chase the Sunrise" : "🌇 Golden Hour Ahead"}
       </h2>
       {nextEvent ? (
         <>
@@ -132,7 +132,7 @@ export default function SunriseCountdown() {
         <>
           <p className="sunrise-countdown-event">
             Sunrise <span className="sunrise-countdown-time">{FALLBACK.sunrise}</span>
-            {" \u00B7 "}
+            {" · "}
             Sunset <span className="sunrise-countdown-time">{FALLBACK.sunset}</span>
           </p>
           <p className="sunrise-countdown-tip">
@@ -140,11 +140,11 @@ export default function SunriseCountdown() {
           </p>
         </>
       ) : (
-        <p className="sunrise-countdown-tip">Loading sunrise and sunset times\u2026</p>
+        <p className="sunrise-countdown-tip">Loading sunrise and sunset times…</p>
       )}
       {today && nextEvent && (
         <p className="sunrise-countdown-today">
-          Today: sunrise {today.sunrise} \u00B7 sunset {today.sunset}
+          Today: sunrise {today.sunrise} · sunset {today.sunset}
         </p>
       )}
       <p className="sunrise-countdown-source">Sunrise/sunset times from Open-Meteo forecast</p>
