@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import {
   ArrowLeft,
@@ -11,7 +11,10 @@ import {
   Car,
   AlertCircle,
   Star,
-  ExternalLink
+  ExternalLink,
+  MessageCircle,
+  Link2,
+  Share2
 } from 'lucide-react';
 import { routes } from '../data/routeData';
 import WeatherWidget from '../components/WeatherWidget';
@@ -24,6 +27,7 @@ const RouteDetail = () => {
   const { id } = useParams();
   const navigate = useNavigate();
   const route = routes.find(r => r.id === parseInt(id));
+  const [linkCopied, setLinkCopied] = useState(false);
 
   if (!route) {
     return (
@@ -57,6 +61,40 @@ const RouteDetail = () => {
     ? route.name.split('→')[1].trim()
     : route.name;
 
+  // Share this ride — built dynamically from this route's own data,
+  // so every route page shares its own name, distance, duration,
+  // best time and URL. No fake share counts anywhere.
+  const routeUrl = `https://www.bangalorerideplanner.com/routes/${route.id}`;
+  const shareText = `${route.name}, ${route.distance}, ${route.duration} — best time ${route.bestTime}. Check it on ${routeUrl}`;
+  const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(shareText)}`;
+
+  const copyRouteLink = async () => {
+    try {
+      await navigator.clipboard.writeText(routeUrl);
+    } catch (e) {
+      const textarea = document.createElement('textarea');
+      textarea.value = routeUrl;
+      document.body.appendChild(textarea);
+      textarea.select();
+      document.execCommand('copy');
+      document.body.removeChild(textarea);
+    }
+    setLinkCopied(true);
+    setTimeout(() => setLinkCopied(false), 2000);
+  };
+
+  const shareRide = async () => {
+    if (navigator.share) {
+      try {
+        await navigator.share({ title: route.name, text: shareText, url: routeUrl });
+      } catch (e) {
+        // User dismissed the share sheet — do nothing.
+      }
+    } else {
+      copyRouteLink();
+    }
+  };
+
   return (
     <div className="route-detail-container">
       {/* Header */}
@@ -71,25 +109,21 @@ const RouteDetail = () => {
         </button>
       </div>
 
-    
       {/* Route Hero */}
       <div className="route-hero">
         {route.image && (
-      <img src={route.image} alt={route.name} className="route-hero-image" />
-          )}
+          <img src={route.image} alt={route.name} className="route-hero-image" />
+        )}
         <div className="route-hero-content">
           <div className="route-emoji-large">{route.emoji}</div>
           <div className="route-categories-detail">
             {route.category.map((cat, idx) => (
-    
               <span key={idx} className="route-tag-detail">{cat}</span>
             ))}
           </div>
           <h1 className="route-detail-title">{route.name}</h1>
-
           {/* Smart pills — the ride at a glance */}
           <div className="route-hero-pills">
-            
             <span className="route-hero-pill">
               <MapPin size={16} /> {route.distance}
             </span>
@@ -103,7 +137,6 @@ const RouteDetail = () => {
               🌅 Best {route.bestTime}
             </span>
           </div>
-
           {/* Smart actions — one tap to Home, Routes or Google Maps */}
           <div className="route-hero-actions">
             <a
@@ -125,16 +158,13 @@ const RouteDetail = () => {
               <span>Home</span>
             </button>
           </div>
-
           <p className="route-detail-description">{route.description}</p>
-          
           {route.whyThisRide && (
             <div className="why-this-ride">
               <h3>Why this ride?</h3>
               <p>{route.whyThisRide}</p>
             </div>
           )}
-          
           <div className="route-stats">
             <div className="stat-box">
               <MapPin size={24} />
@@ -161,10 +191,8 @@ const RouteDetail = () => {
             </div>
           </div>
         </div>
-
         {/* Live Weather for this route's destination */}
         <WeatherWidget placeName={destinationName} compact />
-
         {/* Current traffic status for this route */}
         <TrafficWidget
           routeName={route.name}
@@ -172,7 +200,6 @@ const RouteDetail = () => {
           bestTime={route.bestTime}
           mapLink={route.mapLink}
         />
-
         {/* Is it safe right now? + climate & eco */}
         <SafetyWidget
           routeName={route.name}
@@ -180,10 +207,8 @@ const RouteDetail = () => {
           difficulty={route.difficulty}
           bestTime={route.bestTime}
         />
-
         {/* Fuel cost calculator for the round trip */}
         <FuelCalculator distance={route.distance} routeName={route.name} />
-
         {/* Food & petrol stops — general guidance, not live listings */}
         <RouteStops
           routeName={route.name}
@@ -192,6 +217,27 @@ const RouteDetail = () => {
           difficulty={route.difficulty}
           mapLink={route.mapLink}
         />
+      </div>
+
+      {/* Share this ride */}
+      <div className="share-row">
+        <span className="share-row-label">Share this ride</span>
+        <div className="share-buttons">
+          <a
+            href={whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="share-btn share-btn-whatsapp"
+          >
+            <MessageCircle size={18} /> WhatsApp
+          </a>
+          <button type="button" onClick={copyRouteLink} className="share-btn share-btn-copy">
+            <Link2 size={18} /> {linkCopied ? 'Link copied' : 'Copy link'}
+          </button>
+          <button type="button" onClick={shareRide} className="share-btn share-btn-share">
+            <Share2 size={18} /> Share
+          </button>
+        </div>
       </div>
 
       {/* Route Details Grid */}
@@ -217,7 +263,6 @@ const RouteDetail = () => {
             ))}
           </div>
         </div>
-
         {/* Additional Info */}
         <div className="detail-section-group">
           {/* Best Time */}
@@ -228,7 +273,6 @@ const RouteDetail = () => {
             </div>
             <p className="info-value">{route.bestTime}</p>
           </div>
-
           {/* Terrain */}
           <div className="detail-section info-card">
             <div className="section-title-box">
@@ -237,7 +281,6 @@ const RouteDetail = () => {
             </div>
             <p className="info-value">{route.terrain}</p>
           </div>
-
           {/* Traffic */}
           <div className="detail-section info-card">
             <div className="section-title-box">
@@ -246,7 +289,6 @@ const RouteDetail = () => {
             </div>
             <p className="info-value">{route.traffic}</p>
           </div>
-
           {/* Highlights */}
           <div className="detail-section info-card">
             <div className="section-title-box">
@@ -260,9 +302,9 @@ const RouteDetail = () => {
 
       {/* Action Button */}
       <div className="action-section">
-        <a 
-          href={route.mapLink} 
-          target="_blank" 
+        <a
+          href={route.mapLink}
+          target="_blank"
           rel="noopener noreferrer"
           className="map-link-button"
         >
