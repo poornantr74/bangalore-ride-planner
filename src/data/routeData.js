@@ -1,7 +1,7 @@
 export const routes = [
   // SUNRISE RIDES (15 routes)
   {
-    id: 1,
+    id: 1, coords: [13.36972, 77.6803],
     name: "MG Road → Nandi Hills",
     distance: "62 km",
     duration: "2.5 hours",
@@ -25,7 +25,7 @@ export const routes = [
     highlights: "Sunrise viewpoint, Tipu's Drop, Ancient temples"
   },
   {
-    id: 2,
+    id: 2, coords: [13.4175, 77.68278],
     name: "Hebbal → Skandagiri",
     image: "/route-images/route-2-skandagiri.webp",
     distance: "68 km",
@@ -47,7 +47,7 @@ export const routes = [
     highlights: "Cloud-covered sunrise, Ancient fort ruins, Night trek"
   },
   {
-    id: 3,
+    id: 3, coords: [13.36972, 77.6803],
     name: "Whitefield → Nandi Hills",
     image: "/route-images/route-3-nandi-hills-whitefield.webp",
     distance: "55 km",
@@ -69,7 +69,7 @@ export const routes = [
     highlights: "Rural landscapes, Less crowded, Quick access"
   },
   {
-    id: 4,
+    id: 4, coords: [12.919654, 77.292881],
     name: "Bangalore → Savandurga",
     image: "/route-images/route-4-savandurga.webp",
     distance: "60 km",
@@ -91,7 +91,7 @@ export const routes = [
     highlights: "Monolith rock, Dam views, Trekking"
   },
   {
-    id: 5,
+    id: 5, coords: [12.73941, 77.5752],
     name: "Bannerghatta → Ragihalli",
     image: "/route-images/route-5-ragihalli.webp",
     distance: "40 km",
@@ -113,7 +113,7 @@ export const routes = [
     highlights: "Forest views, Wildlife, Rural experience"
   },
   {
-    id: 6,
+    id: 6, coords: [13.8018444, 77.6095472],
     name: "Yelahanka → Lepakshi",
     image: "/route-images/route-6-lepakshi.webp",
     distance: "120 km",
@@ -135,7 +135,7 @@ export const routes = [
     highlights: "Ancient temple, Hanging pillar, Nandi statue"
   },
   {
-    id: 7,
+    id: 7, coords: [13.14226, 78.10076],
     name: "Koramangala → Anthargange",
     image: "/route-images/route-7-anthargange.webp",
     distance: "70 km",
@@ -157,7 +157,7 @@ export const routes = [
     highlights: "Cave temples, Natural springs, Rocky hills"
   },
   {
-    id: 8,
+    id: 8, coords: [12.90978, 77.39546],
     name: "Indiranagar → Big Banyan Tree",
     image: "/route-images/route-8-big-banyan-tree.webp",
     distance: "28 km",
@@ -179,7 +179,7 @@ export const routes = [
     highlights: "400-year-old tree, Photography, Quick ride"
   },
   {
-    id: 9,
+    id: 9, coords: [13.57744, 77.67329],
     name: "Hennur → Avalabetta",
     image: "/route-images/route-9-avalabetta.webp",
     distance: "85 km",
@@ -201,7 +201,7 @@ export const routes = [
     highlights: "Panoramic views, Windmills, Peaceful"
   },
   {
-    id: 10,
+    id: 10, coords: [13.16806, 77.22222],
     name: "Jayanagar → Shivagange",
     image: "/route-images/route-10-shivagange.webp",
     distance: "54 km",
@@ -223,7 +223,7 @@ export const routes = [
     highlights: "Sacred hill, Natural spring, Temple"
   },
   {
-    id: 11,
+    id: 11, coords: [12.25818, 77.44866],
     name: "Electronic City → Mekedatu",
     image: "/route-images/route-11-mekedatu.webp",
     distance: "98 km",
@@ -245,7 +245,7 @@ export const routes = [
     highlights: "River gorge, Coracle rides, Rock formations"
   },
   {
-    id: 12,
+    id: 12, coords: [13.4326, 77.501],
     name: "Marathahalli → Makalidurga",
     image: "/route-images/route-12-makalidurga.webp",
     distance: "60 km",
@@ -267,7 +267,7 @@ export const routes = [
     highlights: "Fort ruins, Railway track, Sunrise views"
   },
   {
-    id: 13,
+    id: 13, coords: [13.14353, 77.48408],
     name: "Ulsoor → Hesaraghatta Lake",
     image: "/route-images/route-13-hesaraghatta-lake.webp",
     distance: "32 km",
@@ -289,7 +289,7 @@ export const routes = [
     highlights: "Migratory birds, Lake sunrise, Photography"
   },
   {
-    id: 14,
+    id: 14, coords: [13.16339, 77.45981],
     name: "Kalyan Nagar → Nrityagram",
     image: "/route-images/route-14-nrityagram.webp",
     distance: "35 km",
@@ -311,7 +311,7 @@ export const routes = [
     highlights: "Dance village, Cultural shows, Rural beauty"
   },
   {
-    id: 15,
+    id: 15, coords: [12.88152, 77.52524],
     name: "BTM Layout → Turahalli Forest",
     image: "/route-images/route-15-turahalli-forest.webp",
     distance: "18 km",
@@ -335,7 +335,7 @@ export const routes = [
 
   // LONG RIDES (15 routes)
   {
-    id: 16,
+    id: 16, coords: [12.3052, 76.65532],
     name: "Bangalore → Mysore",
     image: "/route-images/route-16-mysore.webp",
     distance: "150 km",
@@ -358,7 +358,7 @@ export const routes = [
     highlights: "Mysore Palace, Ramanagara hills, Channapatna toys"
   },
   {
-    id: 17,
+    id: 17, coords: [12.424, 75.73172],
     name: "Bangalore → Coorg",
     image: "/route-images/route-17-coorg.webp",
     distance: "270 km",
@@ -381,7 +381,7 @@ export const routes = [
     highlights: "Coffee plantations, Abbey Falls, Raja's Seat"
   },
   {
-    id: 18,
+    id: 18, coords: [13.32525, 75.7924],
     name: "Bangalore → Chikmagalur",
     image: "/route-images/route-18-chikmagalur.webp",
     distance: "245 km",
@@ -403,7 +403,7 @@ export const routes = [
     highlights: "Mullayanagiri peak, Coffee estates, Baba Budangiri"
   },
   {
-    id: 19,
+    id: 19, coords: [14.54333, 74.31639],
     name: "Bangalore → Gokarna",
     image: "/route-images/route-19-gokarna.webp",
     distance: "485 km",
@@ -426,7 +426,7 @@ export const routes = [
     highlights: "Om Beach, Kudle Beach, Mahabaleshwar Temple"
   },
   {
-    id: 20,
+    id: 20, coords: [11.40556, 76.70051],
     name: "Bangalore → Ooty",
     image: "/route-images/route-20-ooty.webp",
     distance: "280 km",
@@ -449,7 +449,7 @@ export const routes = [
     highlights: "36 hairpins, Tea gardens, Botanical gardens"
   },
   {
-    id: 21,
+    id: 21, coords: [11.61431, 76.08283],
     name: "Bangalore → Wayanad",
     image: "/route-images/route-21-wayanad.webp",
     distance: "280 km",
@@ -472,7 +472,7 @@ export const routes = [
     highlights: "Edakkal caves, Banasura Dam, Spice gardens"
   },
   {
-    id: 22,
+    id: 22, coords: [15.33514, 76.45866],
     name: "Bangalore → Hampi",
     image: "/route-images/route-22-hampi.webp",
     distance: "340 km",
@@ -495,7 +495,7 @@ export const routes = [
     highlights: "Vijayanagara ruins, Boulder landscape, Virupaksha Temple"
   },
   {
-    id: 23,
+    id: 23, coords: [11.97583, 76.31123],
     name: "Bangalore → Kabini",
     image: "/route-images/route-23-kabini.webp",
     distance: "220 km",
@@ -517,7 +517,7 @@ export const routes = [
     highlights: "Elephant herds, River safari, Nagarhole National Park"
   },
   {
-    id: 24,
+    id: 24, coords: [11.78436, 78.208],
     name: "Bangalore → Yercaud",
     image: "/route-images/route-24-yercaud.webp",
     distance: "230 km",
@@ -540,7 +540,7 @@ export const routes = [
     highlights: "20 hairpins, Yercaud Lake, Coffee estates"
   },
   {
-    id: 25,
+    id: 25, coords: [11.9313, 79.8358],
     name: "Bangalore → Pondicherry",
     image: "/route-images/route-25-pondicherry.webp",
     distance: "310 km",
@@ -563,7 +563,7 @@ export const routes = [
     highlights: "French Quarter, Auroville, Beach Road, Paradise Beach"
   },
   {
-    id: 26,
+    id: 26, coords: [10.07426, 77.06252],
     name: "Bangalore → Munnar",
     image: "/route-images/route-26-munnar.webp",
     distance: "470 km",
@@ -586,7 +586,7 @@ export const routes = [
     highlights: "Tea estates, Mattupetty Dam, Top Station viewpoint"
   },
   {
-    id: 27,
+    id: 27, coords: [11.99941, 77.13883],
     name: "Bangalore → BR Hills",
     image: "/route-images/route-27-br-hills.webp",
     distance: "180 km",
@@ -609,7 +609,7 @@ export const routes = [
     highlights: "Temple, Wildlife, Biligiri forest, Less crowded"
   },
   {
-    id: 28,
+    id: 28, coords: [13.12117, 75.96812],
     name: "Bangalore → Belur & Halebidu",
     image: "/route-images/route-28-belur-halebidu.webp",
     distance: "220 km",
@@ -632,7 +632,7 @@ export const routes = [
     highlights: "Chennakeshava Temple, Hoysaleswara Temple, Stone carvings"
   },
   {
-    id: 29,
+    id: 29, coords: [12.1192, 77.774],
     name: "Bangalore → Hogenakkal Falls",
     image: "/route-images/route-29-hogenakkal-falls.webp",
     distance: "180 km",
@@ -655,7 +655,7 @@ export const routes = [
     highlights: "Coracle rides, Waterfalls, Fish spa, Medicinal bath"
   },
   {
-    id: 30,
+    id: 30, coords: [14.22905, 74.81267],
     name: "Bangalore → Jog Falls",
     image: "/route-images/route-30-jog-falls.webp",
     distance: "400 km",
@@ -680,7 +680,7 @@ export const routes = [
 
   // NIGHT RIDES (10 routes)
   {
-    id: 31,
+    id: 31, coords: [13.12658, 77.61327],
     name: "Hebbal → Airport Night Ride",
     image: "/route-images/route-31-airport-night.webp",
     distance: "40 km",
@@ -702,7 +702,7 @@ export const routes = [
     highlights: "Plane spotting, Safe night ride, Well-lit roads"
   },
   {
-    id: 32,
+    id: 32, coords: [12.90295, 77.46946],
     name: "NICE Road Full Loop",
     image: "/route-images/route-32-nice-road-loop.webp",
     distance: "42 km",
@@ -724,7 +724,7 @@ export const routes = [
     highlights: "City skyline, Smooth roads, Safe night riding"
   },
   {
-    id: 33,
+    id: 33, coords: [12.97367, 77.59195],
     name: "Cubbon Park Circuit",
     image: "/route-images/route-33-cubbon-park-circuit.webp",
     distance: "12 km",
@@ -746,7 +746,7 @@ export const routes = [
     highlights: "Illuminated buildings, Park route, Heritage architecture"
   },
   {
-    id: 34,
+    id: 34, coords: [12.95466, 77.70752],
     name: "Outer Ring Road → Marathahalli",
     image: "/route-images/route-34-orr-marathahalli.webp",
     distance: "35 km",
@@ -768,7 +768,7 @@ export const routes = [
     highlights: "Tech park skyline, Late night cafes, Smooth ride"
   },
   {
-    id: 35,
+    id: 35, coords: [12.97355, 77.6075],
     name: "Brigade Road Night Cruise",
     image: "/route-images/route-35-brigade-road-night.webp",
     distance: "8 km",
@@ -790,7 +790,7 @@ export const routes = [
     highlights: "Neon lights, Shopping districts, Nightlife"
   },
   {
-    id: 36,
+    id: 36, coords: [12.81376, 77.58131],
     name: "Bannerghatta Road Night Ride",
     image: "/route-images/route-36-bannerghatta-night.webp",
     distance: "25 km",
@@ -812,7 +812,7 @@ export const routes = [
     highlights: "Long stretches, Cool breeze, Peaceful"
   },
   {
-    id: 37,
+    id: 37, coords: [13.0454, 77.62127],
     name: "Hennur → Manyata Tech Park",
     image: "/route-images/route-37-manyata-tech-park.webp",
     distance: "18 km",
@@ -834,7 +834,7 @@ export const routes = [
     highlights: "Tech park architecture, Wide roads, Modern buildings"
   },
   {
-    id: 38,
+    id: 38, coords: [12.92302, 77.64624],
     name: "Sarjapur Road Loop",
     image: "/route-images/route-38-sarjapur-loop.webp",
     distance: "30 km",
@@ -856,7 +856,7 @@ export const routes = [
     highlights: "New infrastructure, Wide roads, Quiet streets"
   },
   {
-    id: 39,
+    id: 39, coords: [12.90867, 77.48717],
     name: "Mysore Road → Kengeri",
     image: "/route-images/route-39-kengeri.webp",
     distance: "22 km",
@@ -878,7 +878,7 @@ export const routes = [
     highlights: "Straight roads, Good lighting, Safe practice"
   },
   {
-    id: 40,
+    id: 40, coords: [13.00787, 77.69272],
     name: "Whitefield → KR Puram Loop",
     image: "/route-images/route-40-kr-puram-loop.webp",
     distance: "20 km",
@@ -902,7 +902,7 @@ export const routes = [
 
   // COUPLE/CHILL RIDES (10 routes)
   {
-    id: 41,
+    id: 41, coords: [12.71533, 77.27396],
     name: "Bangalore → Ramanagara",
     image: "/route-images/route-41-ramanagara.webp",
     distance: "50 km",
@@ -924,7 +924,7 @@ export const routes = [
     highlights: "Sholay hills, Rock formations, Silk town"
   },
   {
-    id: 42,
+    id: 42, coords: [12.97367, 77.59195],
     name: "Lalbagh → Cubbon Park Loop",
     image: "/route-images/route-42-lalbagh-cubbon.webp",
     distance: "10 km",
@@ -946,7 +946,7 @@ export const routes = [
     highlights: "Lalbagh Glass House, Cubbon Park greenery, Heritage buildings"
   },
   {
-    id: 43,
+    id: 43, coords: [12.25818, 77.44866],
     name: "Kanakapura Road → Mekedatu",
     image: "/route-images/route-43-mekedatu-couple.webp",
     distance: "90 km",
@@ -969,7 +969,7 @@ export const routes = [
     highlights: "River gorge, Coracle rides, Sangama confluence"
   },
   {
-    id: 44,
+    id: 44, coords: [13.00844, 77.57241],
     name: "Ulsoor Lake → Sankey Tank",
     image: "/route-images/route-44-ulsoor-sankey.webp",
     distance: "12 km",
@@ -991,7 +991,7 @@ export const routes = [
     highlights: "Lake views, City parks, Sunset spots"
   },
   {
-    id: 45,
+    id: 45, coords: [13.28669, 77.58275],
     name: "Nandi Hills → Grover Vineyards",
     image: "/route-images/route-45-grover-vineyards.webp",
     distance: "35 km",
@@ -1013,7 +1013,7 @@ export const routes = [
     highlights: "Wine tasting, Vineyard tour, Gourmet food"
   },
   {
-    id: 46,
+    id: 46, coords: [12.311937, 77.276921],
     name: "Kanakpura → Bheemeshwari",
     image: "/route-images/route-46-bheemeshwari.webp",
     distance: "100 km",
@@ -1036,7 +1036,7 @@ export const routes = [
     highlights: "River Cauvery, Kayaking, Fishing, Nature camp"
   },
   {
-    id: 47,
+    id: 47, coords: [12.767353, 77.873981],
     name: "Hosur → Kelavarapalli Reservoir",
     image: "/route-images/route-47-kelavarapalli.webp",
     distance: "35 km",
@@ -1058,7 +1058,7 @@ export const routes = [
     highlights: "Reservoir views, Picnic spots, Peaceful"
   },
   {
-    id: 48,
+    id: 48, coords: [13.04653, 77.61147],
     name: "Hebbal Lake → Nagavara Lake",
     image: "/route-images/route-48-hebbal-nagavara-lakes.webp",
     distance: "8 km",
@@ -1080,7 +1080,7 @@ export const routes = [
     highlights: "Lake circuit, Bird watching, Quick escape"
   },
   {
-    id: 49,
+    id: 49, coords: [12.97333, 77.3425],
     name: "Jayanagar → Thippagondanahalli",
     image: "/route-images/route-49-tg-halli.webp",
     distance: "45 km",
@@ -1102,7 +1102,7 @@ export const routes = [
     highlights: "Reservoir, Boating, Peaceful surroundings"
   },
   {
-    id: 50,
+    id: 50, coords: [12.82561, 77.50877],
     name: "Indiranagar → Nrityagram & Art of Living",
     image: "/route-images/route-50-nrityagram-art-of-living.webp",
     distance: "40 km",
