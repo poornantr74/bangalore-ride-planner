@@ -5,7 +5,7 @@ import { categories, bestPicks } from '../data/routeData';
 import WeatherWidget from '../components/WeatherWidget';
 import BestRideNow from '../components/BestRideNow';
 import SmartRouteFinder from '../components/SmartRouteFinder';
-import SunriseCountdown from '../components/SunriseCountdown';
+import SunriseCountdown from '../components/SunriseCountdown'; import RouteMap from '../components/RouteMap';
 
 const iconMap = {
   Moon: Moon,
@@ -95,7 +95,7 @@ const Home = () => {
         <SmartRouteFinder />
       </section>
 
-      {/* Live Weather Section */}
+{/* Explore on the Map Section */} <section className="map-section"> <div className="section-header"> <p className="section-kicker">All 50 routes at a glance</p> <h2 className="section-title">Explore on the Map</h2> <p className="section-description">Every route destination on one interactive map. Tap a marker to open the route.</p> </div> <RouteMap /> </section> {/* Live Weather Section */}
       <section className="weather-section">
         <div className="section-header">
           <p className="section-kicker">Before you ride</p>
