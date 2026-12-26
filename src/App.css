@@ -3184,3 +3184,85 @@
     font-size: 16px;
   }
 }
+/* Share this ride (Feature 2) — share buttons on every route page */
+.share-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 24px auto;
+  padding: 16px 20px;
+  max-width: 1200px;
+  background: #1a1a1a;
+  border: 1px solid #2a2a2a;
+  border-radius: 12px;
+}
+
+.share-row-label {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.share-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.share-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: 8px;
+  border: 1px solid #ff5722;
+  background: #ff5722;
+  color: #ffffff;
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.share-btn:hover {
+  background: #e64a19;
+  transform: translateY(-1px);
+}
+
+.share-btn-whatsapp {
+  background: #25d366;
+  border-color: #25d366;
+}
+
+.share-btn-whatsapp:hover {
+  background: #1eb856;
+}
+
+.share-btn-copy {
+  background: transparent;
+  color: #ff5722;
+}
+
+.share-btn-copy:hover {
+  background: rgba(255, 87, 34, 0.12);
+}
+
+@media (max-width: 600px) {
+  .share-row {
+    flex-direction: column;
+    align-items: stretch;
+    text-align: center;
+  }
+
+  .share-buttons {
+    flex-direction: column;
+  }
+
+  .share-btn {
+    width: 100%;
+  }
+}
