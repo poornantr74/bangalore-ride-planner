@@ -5,6 +5,7 @@ import { categories, bestPicks } from '../data/routeData';
 import WeatherWidget from '../components/WeatherWidget';
 import BestRideNow from '../components/BestRideNow';
 import SmartRouteFinder from '../components/SmartRouteFinder';
+import SunriseCountdown from '../components/SunriseCountdown';
 
 const iconMap = {
   Moon: Moon,
@@ -71,6 +72,8 @@ const Home = () => {
           <div className="visual-circle-small"></div>
         </div>
       </section>
+
+      <SunriseCountdown />
 
       {/* Best Ride Right Now Section */}
       <section className="best-ride-now-section" id="best-ride">
