@@ -54,9 +54,9 @@ const RouteMap = () => {
             tap: true,
           });
           mapInstance.current = map;
-          const tiles = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+          const tiles = L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
             maxZoom: 19,
-            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+            attribution: '© OpenStreetMap contributors © CARTO',
           });
           tiles.on('tileerror', () => {
             setMapError('Map tiles could not be loaded. Please check your connection and try again — the rest of the page still works.');
