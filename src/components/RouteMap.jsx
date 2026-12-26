@@ -79,7 +79,7 @@ const RouteMap = () => {
               );
               
             });
-          catch (err) {
+          } catch (err) {
           setMapError('The interactive map could not be loaded right now.');
         }
       })
