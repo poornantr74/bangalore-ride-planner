@@ -3,7 +3,7 @@ import { routes } from '../data/routeData';
 
 const LEAFLET_CSS = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';
 const LEAFLET_JS = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
-const BANGALORE = [12.9716, 77.5946];
+const BANGALORE = [13.0827, 77.5877];
 
 // Leaflet is also loaded from the CDN in public/index.html. If it is not
 // there (for example the CDN script failed), load it on demand so the
@@ -47,16 +47,16 @@ const RouteMap = () => {
         try {
           const map = L.map(mapRef.current, {
             center: BANGALORE,
-            zoom: 8,
+            zoom: 11,
             scrollWheelZoom: true,
             touchZoom: true,
             dragging: true,
             tap: true,
           });
           mapInstance.current = map;
-          const tiles = L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
+          const tiles = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', {
             maxZoom: 19,
-            attribution: '© OpenStreetMap contributors © CARTO',
+            attribution: 'Esri, HERE, Garmin, OpenStreetMap contributors',
           });
           tiles.on('tileerror', () => {
             setMapError('Map tiles could not be loaded. Please check your connection and try again — the rest of the page still works.');
@@ -69,7 +69,7 @@ const RouteMap = () => {
             iconAnchor: [9, 9],
             popupAnchor: [0, -10],
           });
-          const bounds = [];
+          
           routes
             .filter((route) => Array.isArray(route.coords) && route.coords.length === 2)
             .forEach((route) => {
@@ -77,12 +77,9 @@ const RouteMap = () => {
               marker.bindPopup(
                 '<div class="route-map-popup"><strong>' + route.name + '</strong><br /><span>' + route.distance + '</span><br /><a href="/routes/' + route.id + '">View Route &rarr;</a></div>'
               );
-              bounds.push(route.coords);
+              
             });
-          if (bounds.length) {
-            map.fitBounds(bounds, { padding: [24, 24], maxZoom: 8 });
-          }
-        } catch (err) {
+          catch (err) {
           setMapError('The interactive map could not be loaded right now.');
         }
       })
