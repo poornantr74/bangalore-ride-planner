@@ -3103,3 +3103,84 @@
     font-size: 13px;
   }
 }
+/* Sunrise Countdown Section */
+.sunrise-countdown {
+  max-width: 720px;
+  margin: 0 auto 48px;
+  padding: 32px 24px;
+  text-align: center;
+  background: linear-gradient(180deg, #1a1a1e 0%, #121214 100%);
+  border: 1px solid #2a2a2e;
+  border-radius: 16px;
+}
+
+.sunrise-countdown-title {
+  margin: 0 0 12px;
+  font-size: 28px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.sunrise-countdown-event {
+  margin: 0 0 8px;
+  font-size: 18px;
+  color: #e0e0e0;
+}
+
+.sunrise-countdown-time {
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.sunrise-countdown-timer {
+  margin: 0 0 12px;
+  font-size: 18px;
+  color: #b0b0b0;
+}
+
+.sunrise-countdown-numbers {
+  font-size: 32px;
+  font-weight: 800;
+  color: #ff5722;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 1px;
+}
+
+.sunrise-countdown-tip {
+  margin: 0 0 12px;
+  font-size: 16px;
+  line-height: 1.5;
+  color: #e0e0e0;
+}
+
+.sunrise-countdown-today {
+  margin: 0 0 8px;
+  font-size: 14px;
+  color: #9a9a9a;
+}
+
+.sunrise-countdown-source {
+  margin: 0;
+  font-size: 12px;
+  color: #777777;
+}
+
+@media (max-width: 600px) {
+  .sunrise-countdown {
+    margin: 0 16px 40px;
+    padding: 24px 16px;
+  }
+
+  .sunrise-countdown-title {
+    font-size: 22px;
+  }
+
+  .sunrise-countdown-numbers {
+    font-size: 26px;
+  }
+
+  .sunrise-countdown-event,
+  .sunrise-countdown-timer {
+    font-size: 16px;
+  }
+}
