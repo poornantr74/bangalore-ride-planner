@@ -19,7 +19,6 @@ function ScrollToTop() {
 function SiteHeader() {
   const navigate = useNavigate();
   const { pathname } = useLocation();
-
   const goToBestRide = () => {
     const scroll = () => {
       document.getElementById('best-ride')?.scrollIntoView({ behavior: 'smooth' });
@@ -32,12 +31,11 @@ function SiteHeader() {
       setTimeout(scroll, 350);
     }
   };
-
   return (
     <header className="site-header">
       <div className="site-header-inner">
         <Link to="/" className="site-header-brand">
-<img src="/logo-mark.png" alt="Bangalore Ride Planner logo" className="site-header-logo-img" />
+          <img src="/logo-mark.png" alt="Bangalore Ride Planner logo" className="site-header-logo-img" />
           <span className="site-header-name">
             Bangalore <span className="site-header-name-accent">Ride Planner</span>
           </span>
@@ -54,6 +52,18 @@ function SiteHeader() {
   );
 }
 
+function SiteFooter() {
+  return (
+    <footer className="site-footer">
+      <p>Contact us</p>
+      <p>
+        <a href="mailto:venkatpoorna081@gmail.com">venkatpoorna081@gmail.com</a>
+      </p>
+      <p>© 2026 Bangalore Ride Planner</p>
+    </footer>
+  );
+}
+
 function App() {
   return (
     <div className="App">
@@ -65,6 +75,7 @@ function App() {
           <Route path="/routes" element={<RouteList />} />
           <Route path="/routes/:id" element={<RouteDetail />} />
         </Routes>
+        <SiteFooter />
       </BrowserRouter>
     </div>
   );
