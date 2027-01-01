@@ -3338,3 +3338,61 @@
     padding: 2rem 1rem;
   }
 }
+
+
+/* Happy New Year 2027 banner */
+.new-year-banner {
+  background: #000000;
+  border: 3px solid #d4af37;
+  border-radius: 16px;
+  padding: 28px 20px;
+  text-align: center;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.new-year-banner-eyebrow {
+  color: #d4af37;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  margin: 0 0 8px;
+}
+
+.new-year-banner-year {
+  color: #f5d76e;
+  font-size: 52px;
+  font-weight: 800;
+  line-height: 1;
+  margin: 0;
+  text-shadow: 0 0 24px rgba(245, 215, 110, 0.55);
+}
+
+.new-year-banner-title {
+  color: #f9e08a;
+  font-size: 26px;
+  font-style: italic;
+  font-weight: 600;
+  margin: 10px 0 0;
+}
+
+.new-year-banner-divider {
+  width: 72px;
+  height: 2px;
+  background: #d4af37;
+  border: none;
+  margin: 18px auto;
+}
+
+.new-year-banner-subtitle {
+  color: #d8d3c3;
+  font-size: 16px;
+  margin: 0;
+}
+
+.new-year-banner-footer {
+  color: #9ca3af;
+  font-size: 13px;
+  margin: 12px 0 0;
+}
