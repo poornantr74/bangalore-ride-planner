@@ -71,16 +71,18 @@ function SiteFooter() {
 
 export default function App() {
   return (
+    <div className="App">
     <BrowserRouter>
       <ScrollToTop />
       <SiteHeader />
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/routes" element={<RouteList />} />
-        <Route path="/route/:id" element={<RouteDetail />} />
+        <Route path="/routes/:id" element={<RouteDetail />} />
         <Route path="/about" element={<About />} />
       </Routes>
       <SiteFooter />
     </BrowserRouter>
+  </div>
   );
 }
