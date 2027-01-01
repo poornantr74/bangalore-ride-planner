@@ -4,6 +4,7 @@ import { BrowserRouter, Routes, Route, useLocation, useNavigate, Link } from "re
 import Home from "./pages/Home";
 import RouteList from "./pages/RouteList";
 import RouteDetail from "./pages/RouteDetail";
+import About from "./pages/About";
 
 // Scroll to the top on every route change, so a route page always opens
 // from the top instead of keeping the scroll position of the previous page.
@@ -37,12 +38,13 @@ function SiteHeader() {
         <Link to="/" className="site-header-brand">
           <img src="/logo-mark.png" alt="Bangalore Ride Planner logo" className="site-header-logo-img" />
           <span className="site-header-name">
-            Bangalore <span className="site-header-name-accent">Ride Planner</span>
+            Bangalore<span className="site-header-name-accent">Ride</span>Planner
           </span>
         </Link>
         <nav className="site-header-nav">
           <Link to="/" className="site-header-link">Home</Link>
           <Link to="/routes" className="site-header-link">Routes</Link>
+          <Link to="/about" className="site-header-link">About</Link>
           <button type="button" className="site-header-cta" onClick={goToBestRide}>
             Best Ride ↓
           </button>
@@ -59,26 +61,26 @@ function SiteFooter() {
       <p>
         <a href="mailto:venkatpoorna081@gmail.com">venkatpoorna081@gmail.com</a>
       </p>
+      <p>
+        <Link to="/about">About</Link>
+      </p>
       <p>© 2026 Bangalore Ride Planner</p>
     </footer>
   );
 }
 
-function App() {
+export default function App() {
   return (
-    <div className="App">
-      <BrowserRouter>
-        <ScrollToTop />
-        <SiteHeader />
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/routes" element={<RouteList />} />
-          <Route path="/routes/:id" element={<RouteDetail />} />
-        </Routes>
-        <SiteFooter />
-      </BrowserRouter>
-    </div>
+    <BrowserRouter>
+      <ScrollToTop />
+      <SiteHeader />
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/routes" element={<RouteList />} />
+        <Route path="/route/:id" element={<RouteDetail />} />
+        <Route path="/about" element={<About />} />
+      </Routes>
+      <SiteFooter />
+    </BrowserRouter>
   );
 }
-
-export default App;
