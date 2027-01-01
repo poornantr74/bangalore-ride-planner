@@ -31,6 +31,15 @@ const Home = () => {
 
   return (
     <div className="home-container">
+      {/* Happy New Year 2027 Banner */}
+      <div className="new-year-banner">
+        <p className="new-year-banner-eyebrow">WISHING YOU</p>
+        <p className="new-year-banner-year">2027</p>
+        <p className="new-year-banner-title">Happy New Year</p>
+        <hr className="new-year-banner-divider" />
+        <p className="new-year-banner-subtitle">Miles of happiness, sunrise rides &amp; new roads ahead</p>
+        <p className="new-year-banner-footer">Bangalore Ride Planner • 50+ Routes</p>
+      </div>
       {/* Hero Section */}
       <section className="hero-section">
         <div className="hero-content">
