@@ -31,16 +31,6 @@ const Home = () => {
   };
   return (
     <div className="home-container">
-      {/* Best Ride Right Now */}
-      <section className="best-ride-section" id="best-ride">
-        <h2 className="section-title">Best Ride Right Now</h2>
-        <BestRideNow onRouteClick={handleBestPickClick} />
-      </section>
-      {/* Smart Route Finder */}
-      <section className="smart-route-finder-section">
-        <h2 className="section-title">Smart Route Finder</h2>
-        <SmartRouteFinder onRouteClick={handleBestPickClick} />
-      </section>
       {/* Hero Section */}
       <section className="hero-section">
         <div className="hero-content">
@@ -106,12 +96,22 @@ const Home = () => {
           </div>
         </div>
       </section>
+      {/* Sunrise Countdown */}
+      <SunriseCountdown />
+      {/* Best Ride Right Now */}
+      <section className="best-ride-section" id="best-ride">
+        <h2 className="section-title">Best Ride Right Now</h2>
+        <BestRideNow onRouteClick={handleBestPickClick} />
+      </section>
+      {/* Smart Route Finder */}
+      <section className="smart-route-finder-section">
+        <h2 className="section-title">Smart Route Finder</h2>
+        <SmartRouteFinder onRouteClick={handleBestPickClick} />
+      </section>
       {/* Route Map */}
       <RouteMap />
       {/* Weather Widget */}
       <WeatherWidget />
-      {/* Sunrise Countdown */}
-      <SunriseCountdown />
       {/* Why Ride With Us */}
       <section className="why-ride-section">
         <div className="container">
