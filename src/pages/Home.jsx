@@ -5,7 +5,8 @@ import { categories } from '../data/routeData';
 import WeatherWidget from '../components/WeatherWidget';
 import BestRideNow from '../components/BestRideNow';
 import SmartRouteFinder from '../components/SmartRouteFinder';
-import SunriseCountdown from '../components/SunriseCountdown';import RouteMap from '../components/RouteMap';
+import SunriseCountdown from '../components/SunriseCountdown';
+import RouteMap from '../components/RouteMap';
 
 const iconMap = {
   Moon: Moon,
@@ -16,56 +17,31 @@ const iconMap = {
 
 const Home = () => {
   const navigate = useNavigate();
-
   const handleCategoryClick = (categoryName) => {
     navigate('/routes', { state: { selectedCategory: categoryName } });
   };
-
   const handleBestPickClick = (routeId) => {
     navigate(`/routes/${routeId}`);
   };
-
-  const scrollToBestRide = () => {
-    document.getElementById('best-ride')?.scrollIntoView({ behavior: 'smooth' });
-  };
-
   return (
     <div className="home-container">
-      {/* Happy New Year 2027 Banner */}
-      <div className="new-year-banner">
-        <div className="new-year-content">
-          <span className="new-year-badge">
-            <Navigation size={14} /> Happy New Year 2027
-          </span>
-          <h1>Start 2027 on Two Wheels</h1>
-          <p>New year, new roads. Plan your first sunrise ride of 2027 across India.</p>
-          <button className="new-year-btn" onClick={scrollToBestRide}>Plan Your First Ride →</button>
-        </div>
-      </div>
-
       {/* Best Ride Right Now */}
       <BestRideNow onRouteClick={handleBestPickClick} />
-
       {/* Smart Route Finder */}
       <SmartRouteFinder onRouteClick={handleBestPickClick} />
-
       {/* Hero Section */}
       <div className="hero-section">
         <div className="hero-content">
           <h1 className="hero-title">Discover Amazing Rides</h1>
-          <p className="hero-subtitle">Explore scenic routes, plan your perfect journey, and ride with confidence</p>
+          <p className="hero-subtitle">Explore scenic routes, plan your perfect journey, and ride with confidence.</p>
         </div>
       </div>
-
       {/* Route Map */}
       <RouteMap />
-
       {/* Weather Widget */}
       <WeatherWidget />
-
       {/* Sunrise Countdown */}
       <SunriseCountdown />
-
       {/* Why Ride With Us */}
       <div className="why-ride-section">
         <div className="container">
@@ -95,7 +71,6 @@ const Home = () => {
           </div>
         </div>
       </div>
-
       {/* Stats */}
       <div className="stats-section">
         <div className="container">
@@ -119,7 +94,6 @@ const Home = () => {
           </div>
         </div>
       </div>
-
       {/* CTA Section */}
       <div className="cta-section">
         <div className="container">
@@ -128,7 +102,6 @@ const Home = () => {
           <button className="cta-button" onClick={() => navigate('/routes')}>Browse All Routes</button>
         </div>
       </div>
-
       {/* Ride Categories */}
       <div className="categories-section">
         <div className="container">
