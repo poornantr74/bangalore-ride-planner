@@ -1,7 +1,7 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Moon, Sunrise, Heart, MoveRight, Navigation, Star, Flame, Map, CloudSun, Fuel } from 'lucide-react';
-import { categories, bestPicks } from '../data/routeData';
+import { categories } from '../data/routeData';
 import { STATES, getStateStatusLabel } from '../data/statesData';
 import WeatherWidget from '../components/WeatherWidget';
 import BestRideNow from '../components/BestRideNow';
@@ -118,57 +118,8 @@ const Home = () => {
         </div>
         <WeatherWidget />
       </section>
-      {/* Best Picks Section */}
-      <section className="best-picks-section">
-        <div className="section-header">
-          <p className="section-kicker">Rider favourites</p>
-          <h2 className="section-title">Best Picks</h2>
-          <p className="section-description">Our top-rated rides, loved by Bangalore riders</p>
-        </div>
-        <div className="best-picks-grid">
-          {bestPicks.map((route) => (
-            <div key={route.id} className="best-pick-card" onClick={() => handleBestPickClick(route.id)}>
-              <div className="best-pick-rank">
-                <Star size={18} fill="currentColor" />
-                <span>#{route.rank}</span>
-              </div>
-              <h3>{route.name}</h3>
-              <p className="best-pick-meta">{route.distance} km • {route.duration}</p>
-              <p className="best-pick-reason">{route.reason}</p>
-              <div className="best-pick-cta">View route <MoveRight size={16} /></div>
-            </div>
-          ))}
-        </div>
-      </section>
-      {/* Why Ride With Us Section */}
-      <section className="why-strip">
-        <div className="section-header">
-          <p className="section-kicker">Why ride with us</p>
-          <h2 className="section-title">Ride Smart, Ride Safe</h2>
-        </div>
-        <div className="why-grid">
-          <div className="why-card">
-            <CloudSun size={28} />
-            <h3>Live Weather</h3>
-            <p>Real-time weather for every route before you ride.</p>
-          </div>
-          <div className="why-card">
-            <Navigation size={28} />
-            <h3>Traffic Guide</h3>
-            <p>Know the best time to ride and avoid the jams.</p>
-          </div>
-          <div className="why-card">
-            <Fuel size={28} />
-            <h3>Fuel Cost</h3>
-            <p>Know your trip cost before you start the engine.</p>
-          </div>
-          <div className="why-card">
-            <Map size={28} />
-            <h3>Route Map</h3>
-            <p>Every route plotted on an interactive map.</p>
-          </div>
-        </div>
-      </section>
+      
+      {/* Why ride with us */} <section className="why-strip-section"> <div className="section-header"> <p className="section-kicker">Why ride with us</p> <h2 className="section-title">Everything a Rider Needs, in One Place</h2> </div> <div className="why-strip-grid"> <div className="why-strip-card"> <div className="why-strip-icon"><Map size={28} /></div> <h3 className="why-strip-title">50 Curated Routes</h3> <p className="why-strip-text">Sunrise, night, couple and long rides around Bangalore, picked by local riders.</p> </div> <div className="why-strip-card"> <div className="why-strip-icon"><CloudSun size={28} /></div> <h3 className="why-strip-title">Live Weather, Traffic Guide &amp; Safety</h3> <p className="why-strip-text">Check the live weather, a traffic guide based on the time of day, and whether it is safe to ride right now — before you start.</p> </div> <div className="why-strip-card"> <div className="why-strip-icon"><Fuel size={28} /></div> <h3 className="why-strip-title">Know Your Cost</h3> <p className="why-strip-text">Fuel cost calculator and food &amp; petrol stops on every route, so no surprises on the road.</p> </div> </div> </section>
       {/* Ride Categories Section */}
       <section className="categories-section">
         <div className="section-header">
