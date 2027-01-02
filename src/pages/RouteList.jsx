@@ -110,9 +110,9 @@ const RouteList = () => {
 
       <div className="filters-section">
         <div className="search-bar">
-          <Search size={20} />
+          <Search size={20} className="search-icon" />
           <input
-            type="text"
+            className="search-input" type="text"
             placeholder="Search routes, destinations..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
