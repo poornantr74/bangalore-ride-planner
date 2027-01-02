@@ -265,4 +265,4 @@ export const ANDHRA_PRADESH_TOTAL_PLACES = Object.values(
   ANDHRA_PRADESH_PLACES
 ).reduce((total, places) => total + places.length, 0);
 
-export default ANDHRA_PRADESH_PLACES;
+export const getRoutesForPlaces = (places, allRoutes) => { const normalize = (s) => s.toLowerCase().replace(/[^a-z0-9]/g, ""); const names = (places || []).map((p) => normalize(p.name)); return (allRoutes || []).filter((route) => { const n = normalize(route.name); return names.some((name) => name && n.includes(name)); }); }; export default ANDHRA_PRADESH_PLACES;
