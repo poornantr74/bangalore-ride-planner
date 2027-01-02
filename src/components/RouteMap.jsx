@@ -37,72 +37,69 @@ const RouteMap = () => {
 
   useEffect(() => {
     let cancelled = false;
+    let map = null;
+    let container = null;
+    const disableWheelZoom = () => {
+      if (map) map.scrollWheelZoom.disable();
+    };
     loadLeaflet()
       .then((L) => {
-        if (cancelled || !mapRef.current || mapInstance.current) return;
-        try {
-          const map = L.map(mapRef.current, {
-            center: BANGALORE,
-            zoom: 11,
-            scrollWheelZoom: true,
-            touchZoom: true,
-            dragging: true,
-            tap: true,
-          });
-          mapInstance.current = map;
-          const tiles = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', {
-            maxZoom: 19,
-            attribution: 'Esri, HERE, Garmin, OpenStreetMap contributors',
-          });
-          tiles.on('tileerror', () => {
-            setMapError('Map tiles could not be loaded. Please check your connection and try again — the rest of the page still works.');
-          });
-          tiles.addTo(map);
-          const pin = L.divIcon({
-            className: 'route-map-marker',
-            html: '<span class="route-map-pin"></span>',
-            iconSize: [18, 18],
-            iconAnchor: [9, 9],
-            popupAnchor: [0, -10],
-          });
-          routes
-            .filter((route) => Array.isArray(route.coords) && route.coords.length === 2)
-            .forEach((route) => {
-              const marker = L.marker(route.coords, { icon: pin, title: route.name }).addTo(map);
-              marker.bindPopup(
-                '<div class="route-map-popup"><strong>' + route.name + '</strong><br /><span>' + route.distance + ' km \u2022 ' + route.duration + '</span><br /><a href="/routes/' + route.id + '">View Route &rarr;</a></div>'
-              );
-            });
-          // Frame every loaded marker, so Andhra Pradesh places show on the
-          // map too once they have coordinates — the map is not fixed to Bangalore.
-          const points = routes
-            .filter((route) => Array.isArray(route.coords) && route.coords.length === 2)
-            .map((route) => route.coords);
-          if (points.length > 0) {
-            map.fitBounds(L.latLngBounds(points), { padding: [30, 30] });
-          }
-        } catch (err) {
-          setMapError('The interactive map could not be loaded right now.');
-        }
+        if (cancelled || !mapRef.current) return;
+        map = L.map(mapRef.current, {
+          center: BANGALORE,
+          zoom: 11,
+          scrollWheelZoom: false,
+          attributionControl: false,
+        });
+        mapInstance.current = map;
+        container = map.getContainer();
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+          maxZoom: 19,
+          attribution: '© OpenStreetMap contributors',
+        }).addTo(map);
+        // Open framed on Bangalore at zoom 11. Scroll-wheel zoom stays
+        // off until the rider clicks the map, so scrolling the page is
+        // never trapped by the map; moving the pointer off the map
+        // turns wheel zoom off again.
+        map.invalidateSize();
+        map.setView(BANGALORE, 11);
+        map.on('click', () => map.scrollWheelZoom.enable());
+        container.addEventListener('mouseleave', disableWheelZoom);
+        // All 50 route markers are added below. The opening view stays
+        // framed on Bangalore at zoom 11; the fitBounds call that zoomed
+        // the map out to fit every far-flung route has been removed.
+        routes.forEach((route) => {
+          if (!route.coords) return;
+          const marker = L.marker(route.coords).addTo(map);
+          marker.bindPopup(
+            `<strong>${route.name}</strong><br/>${route.distance} km &bull; ${route.duration}<br/><a href="/routes/${route.id}">View route</a>`
+          );
+        });
       })
-      .catch(() => {
-        if (!cancelled) setMapError('The interactive map could not be loaded right now.');
+      .catch((err) => {
+        if (!cancelled) setMapError(err.message || 'Map failed to load');
       });
     return () => {
       cancelled = true;
-      if (mapInstance.current) {
-        mapInstance.current.remove();
+      if (container) container.removeEventListener('mouseleave', disableWheelZoom);
+      if (map) {
+        map.remove();
         mapInstance.current = null;
       }
     };
   }, []);
 
   return (
-    <div className="route-map-wrap">
-      <div ref={mapRef} className="route-map" role="application" aria-label="Interactive map of all 50 ride routes" />
-      {mapError && <p className="route-map-error">{mapError}</p>}
-      <p className="route-map-note">Tap a marker to see the route name and distance, then open the route. Drag to explore and pinch or scroll to zoom.</p>
-    </div>
+    <section className="route-map-section" id="map">
+      <h2 className="section-title">Explore All Routes on the Map</h2>
+      <div className="route-map-wrap">
+        <div ref={mapRef} className="route-map" />
+        {mapError && <div className="route-map-error">{mapError}</div>}
+      </div>
+      <p className="route-map-note">
+        Tap a marker to see the route name and distance, then open the route. Click the map to zoom with the mouse wheel; drag to explore further routes.
+      </p>
+    </section>
   );
 };
 
