@@ -54,7 +54,7 @@ const ROUTE_IMAGE_SLUGS = {
   47: 'kelavarapalli',
   48: 'hebbal-nagavara-lakes',
   49: 'tg-halli',
-  50: 'nrityagram-art-of-living',  51: 'tirupati',  52: 'araku',  53: 'gandikota',  54: 'srisailam',  55: 'belum-caves',  56: 'simhachalam',  57: 'rushikonda',  58: 'amaravati',  59: 'horsley-hills',  60: 'talakona'
+  50: 'nrityagram-art-of-living',  51: 'tirumala',  52: 'araku',  53: 'gandikota',  54: 'srisailam',  55: 'belum-caves',  56: 'simhachalam',  57: 'rushikonda',  58: 'amaravati',  59: 'horsley-hills',  60: 'talakona'
 };
 
 const RouteList = () => {
