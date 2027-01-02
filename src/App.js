@@ -60,12 +60,12 @@ function SiteHeader() {
 function SiteFooter() {
   return (
     <footer className="site-footer">
-      <p>Contact us</p>
+      <p><Link to="/about" className="site-footer-link">About</Link></p> <p>Contact us</p>
       <p>
         <a href="mailto:venkatpoorna081@gmail.com">venkatpoorna081@gmail.com</a>
       </p>
       <p>
-        © {new Date().getFullYear()} Bangalore Ride Planner. Ride safe.
+        © {new Date().getFullYear()} All India Ride Planner. Ride safe.
       </p>
     </footer>
   );
