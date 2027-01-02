@@ -1122,6 +1122,228 @@ export const routes = [
     terrain: "Urban to rural roads",
     traffic: "Low",
     highlights: "Dance performances, Ashram visit, Peaceful atmosphere"
+  },
+  // ANDHRA PRADESH RIDES (10 routes)
+  {
+    id: 51, coords: [13.6833, 79.3497],
+    name: "Tirupati → Tirumala",
+    distance: "22 km",
+    duration: "1 hour",
+    difficulty: "Easy",
+    bestTime: "4:00 AM - 7:00 AM",
+    category: ["Sunrise rides"],
+    emoji: "🌄",
+    image: "/route-images/route-51-tirumala.webp",
+    description: "Ghat road from Tirupati up to the Tirumala temple — sunrise darshan ride, misty hills, pilgrims on the steps.",
+    whyThisRide: "Sunrise darshan at one of India's most visited temples, misty ghat roads and pilgrims climbing the steps.",
+    stops: [
+      { name: "Tirupati Town", time: "4:00 AM" },
+      { name: "Alipiri Mettu", time: "5:00 AM" },
+      { name: "Tirumala Temple", time: "6:30 AM" }
+    ],
+    mapLink: "https://www.google.com/maps/search/Tirupati+to+Tirumala+Andhra+Pradesh",
+    terrain: "Ghat road with hairpin bends",
+    traffic: "Heavy on weekends",
+    highlights: "Tirumala temple, Sunrise darshan, Ghat views"
+  },
+  {
+    id: 52, coords: [18.3333, 82.8667],
+    name: "Visakhapatnam → Araku Valley",
+    distance: "117 km",
+    duration: "3 hours",
+    difficulty: "Moderate",
+    bestTime: "5:00 AM - 9:00 AM",
+    category: ["Long rides"],
+    emoji: "🏍️",
+    image: "/route-images/route-52-araku.webp",
+    description: "Coffee country in the Eastern Ghats — misty valleys, hairpin bends and waterfalls on the way to Araku.",
+    whyThisRide: "Eastern Ghats coffee country, misty valleys, hairpin bends and waterfalls on the way to Araku.",
+    stops: [
+      { name: "Visakhapatnam", time: "5:00 AM" },
+      { name: "Borra Caves", time: "7:30 AM" },
+      { name: "Araku Valley", time: "9:00 AM" }
+    ],
+    mapLink: "https://www.google.com/maps/search/Visakhapatnam+to+Araku+Valley+Andhra+Pradesh",
+    terrain: "Ghat roads with hairpin bends",
+    traffic: "Low to Moderate",
+    highlights: "Coffee plantations, Borra Caves, Valley views"
+  },
+  {
+    id: 53, coords: [14.8167, 78.2833],
+    name: "Kadapa → Gandikota",
+    distance: "91 km",
+    duration: "2 hours",
+    difficulty: "Moderate",
+    bestTime: "5:00 AM - 9:00 AM",
+    category: ["Sunrise rides", "Long rides"],
+    emoji: "🌄",
+    image: "/route-images/route-53-gandikota.webp",
+    description: "The Grand Canyon of India — Gandikota fort on the edge of the Pennar river gorge, best at sunrise.",
+    whyThisRide: "The Grand Canyon of India at sunrise, Gandikota fort on the edge of the Pennar river gorge.",
+    stops: [
+      { name: "Kadapa", time: "5:00 AM" },
+      { name: "Gandikota Fort", time: "7:00 AM" },
+      { name: "Pennar Gorge Viewpoint", time: "8:00 AM" }
+    ],
+    mapLink: "https://www.google.com/maps/search/Kadapa+to+Gandikota+Andhra+Pradesh",
+    terrain: "Highway with rural roads",
+    traffic: "Low",
+    highlights: "Gandikota Fort, Pennar Gorge, Sunrise views"
+  },
+  {
+    id: 54, coords: [16.0833, 78.8667],
+    name: "Nandyal → Srisailam",
+    distance: "162 km",
+    duration: "4 hours",
+    difficulty: "Moderate",
+    bestTime: "5:00 AM - 8:00 AM",
+    category: ["Long rides"],
+    emoji: "🏍️",
+    image: "/route-images/route-54-srisailam.webp",
+    description: "Forest ghat ride through Nallamala to the Srisailam temple and the Krishna river dam.",
+    whyThisRide: "Forest ghat ride through Nallamala to the Srisailam temple and the Krishna river dam.",
+    stops: [
+      { name: "Nandyal", time: "5:00 AM" },
+      { name: "Nallamala Forest Checkpost", time: "6:30 AM" },
+      { name: "Srisailam Temple", time: "8:00 AM" },
+      { name: "Srisailam Dam", time: "9:00 AM" }
+    ],
+    mapLink: "https://www.google.com/maps/search/Nandyal+to+Srisailam+Andhra+Pradesh",
+    terrain: "Forest ghat roads",
+    traffic: "Low to Moderate",
+    highlights: "Srisailam Temple, Nallamala forest, Krishna Dam"
+  },
+  {
+    id: 55, coords: [15.1, 78.1167],
+    name: "Nandyal → Belum Caves",
+    distance: "66 km",
+    duration: "1 hour 40 minutes",
+    difficulty: "Easy",
+    bestTime: "8:00 AM - 11:00 AM",
+    category: ["Couple rides"],
+    emoji: "❤️",
+    image: "/route-images/route-55-belum-caves.webp",
+    description: "India's second-longest cave system — stalactites, underground chambers and a cool, dark adventure.",
+    whyThisRide: "India's second-longest cave system, stalactites and underground chambers on a cool, dark adventure.",
+    stops: [
+      { name: "Nandyal", time: "8:00 AM" },
+      { name: "Belum Caves Entrance", time: "9:30 AM" },
+      { name: "Underground Chambers", time: "10:00 AM" }
+    ],
+    mapLink: "https://www.google.com/maps/search/Nandyal+to+Belum+Caves+Andhra+Pradesh",
+    terrain: "Rural roads",
+    traffic: "Low",
+    highlights: "Underground chambers, Stalactites, Cave adventure"
+  },
+  {
+    id: 56, coords: [17.7667, 83.25],
+    name: "Visakhapatnam → Simhachalam",
+    distance: "15 km",
+    duration: "30 minutes",
+    difficulty: "Easy",
+    bestTime: "5:00 AM - 8:00 AM",
+    category: ["Sunrise rides"],
+    emoji: "🌄",
+    image: "/route-images/route-56-simhachalam.webp",
+    description: "Short hill climb to the ancient Simhachalam temple, with the Vizag coast spread out below.",
+    whyThisRide: "Short hill climb to the ancient Simhachalam temple, with the Vizag coast spread out below.",
+    stops: [
+      { name: "Visakhapatnam", time: "5:00 AM" },
+      { name: "Simhachalam Hill Climb", time: "5:30 AM" },
+      { name: "Simhachalam Temple", time: "6:00 AM" }
+    ],
+    mapLink: "https://www.google.com/maps/search/Visakhapatnam+to+Simhachalam+Andhra+Pradesh",
+    terrain: "Hill roads",
+    traffic: "Moderate",
+    highlights: "Simhachalam Temple, Hill views, Vizag coast"
+  },
+  {
+    id: 57, coords: [17.7833, 83.3833],
+    name: "Visakhapatnam → Rushikonda Beach",
+    distance: "12 km",
+    duration: "25 minutes",
+    difficulty: "Easy",
+    bestTime: "5:00 AM - 7:00 AM",
+    category: ["Sunrise rides"],
+    emoji: "🌄",
+    image: "/route-images/route-57-rushikonda.webp",
+    description: "Golden sands and clean waves — the easiest sunrise beach ride from Vizag city.",
+    whyThisRide: "Golden sands and clean waves on the easiest sunrise beach ride from Vizag city.",
+    stops: [
+      { name: "Visakhapatnam", time: "5:00 AM" },
+      { name: "RK Beach", time: "5:15 AM" },
+      { name: "Rushikonda Beach", time: "5:30 AM" }
+    ],
+    mapLink: "https://www.google.com/maps/search/Visakhapatnam+to+Rushikonda+Beach+Andhra+Pradesh",
+    terrain: "Coastal roads",
+    traffic: "Low",
+    highlights: "Golden sands, Sunrise, Clean waves"
+  },
+  {
+    id: 58, coords: [16.5833, 80.3667],
+    name: "Vijayawada → Amaravati",
+    distance: "28 km",
+    duration: "40 minutes",
+    difficulty: "Easy",
+    bestTime: "5:00 AM - 8:00 AM",
+    category: ["Couple rides"],
+    emoji: "❤️",
+    image: "/route-images/route-58-amaravati.webp",
+    description: "Ancient Buddhist stupa and the giant Dhyana Buddha on the banks of the Krishna river.",
+    whyThisRide: "Ancient Buddhist stupa and the giant Dhyana Buddha on the banks of the Krishna river.",
+    stops: [
+      { name: "Vijayawada", time: "5:00 AM" },
+      { name: "Amaravati Stupa", time: "6:00 AM" },
+      { name: "Dhyana Buddha Statue", time: "6:45 AM" }
+    ],
+    mapLink: "https://www.google.com/maps/search/Vijayawada+to+Amaravati+Andhra+Pradesh",
+    terrain: "Highway with rural roads",
+    traffic: "Low to Moderate",
+    highlights: "Dhyana Buddha, Amaravati Stupa, Krishna river"
+  },
+  {
+    id: 59, coords: [13.65, 78.4],
+    name: "Madanapalle → Horsley Hills",
+    distance: "28 km",
+    duration: "45 minutes",
+    difficulty: "Easy",
+    bestTime: "5:00 AM - 9:00 AM",
+    category: ["Sunrise rides"],
+    emoji: "🌄",
+    image: "/route-images/route-59-horsley-hills.webp",
+    description: "Misty hill station with eucalyptus forests and winding roads — a cool morning escape.",
+    whyThisRide: "Misty hill station with eucalyptus forests and winding roads, a cool morning escape.",
+    stops: [
+      { name: "Madanapalle", time: "5:00 AM" },
+      { name: "Horsley Hills Viewpoint", time: "6:00 AM" },
+      { name: "Eucalyptus Forest", time: "7:00 AM" }
+    ],
+    mapLink: "https://www.google.com/maps/search/Madanapalle+to+Horsley+Hills+Andhra+Pradesh",
+    terrain: "Hill roads with winding stretches",
+    traffic: "Low",
+    highlights: "Eucalyptus forests, Misty hills, Viewpoints"
+  },
+  {
+    id: 60, coords: [13.8, 79.2167],
+    name: "Tirupati → Talakona Waterfalls",
+    distance: "58 km",
+    duration: "1 hour 40 minutes",
+    difficulty: "Moderate",
+    bestTime: "6:00 AM - 10:00 AM",
+    category: ["Couple rides"],
+    emoji: "❤️",
+    image: "/route-images/route-60-talakona.webp",
+    description: "Andhra's tallest waterfall, deep inside the Seshachalam forest — green, cool and quiet.",
+    whyThisRide: "Andhra's tallest waterfall, deep inside the Seshachalam forest — green, cool and quiet.",
+    stops: [
+      { name: "Tirupati", time: "6:00 AM" },
+      { name: "Seshachalam Forest Gate", time: "7:30 AM" },
+      { name: "Talakona Waterfalls", time: "8:30 AM" }
+    ],
+    mapLink: "https://www.google.com/maps/search/Tirupati+to+Talakona+Waterfalls+Andhra+Pradesh",
+    terrain: "Forest roads",
+    traffic: "Low",
+    highlights: "Talakona Waterfalls, Seshachalam forest, Nature trails"
   }
 ];
 
