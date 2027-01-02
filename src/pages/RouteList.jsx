@@ -155,7 +155,7 @@ const RouteList = () => {
               <div className="route-card-image">
                 <img src={`/route-images/route-${route.id}-${ROUTE_IMAGE_SLUGS[route.id]}.webp`} alt={route.name} loading="lazy" onError={(e) => { e.currentTarget.style.display = 'none'; }} />
               </div>
-              <div className="route-card-header">
+              <div className="route-card-header" style={{ justifyContent: 'flex-start', gap: '12px', alignItems: 'flex-start', textAlign: 'left' }}>
                 <div className="route-emoji">{route.emoji}</div>
                 <div className="route-title">
                   <h3>{route.name}</h3>
