@@ -45,29 +45,11 @@ const Home = () => {
               Plan Your Ride
             </button>
           </div>
-          <div className="hero-stats">
-            <div className="hero-stat">
-              <div className="hero-stat-number">60+</div>
-              <div className="hero-stat-label">Routes</div>
-            </div>
-            <div className="hero-stat">
-              <div className="hero-stat-number">12K+</div>
-              <div className="hero-stat-label">Happy Riders</div>
-            </div>
-            <div className="hero-stat">
-              <div className="hero-stat-number">4.8★</div>
-              <div className="hero-stat-label">Rating</div>
-            </div>
-            <div className="hero-stat">
-              <div className="hero-stat-number">100%</div>
-              <div className="hero-stat-label">Free</div>
-            </div>
-          </div>
         </div>
-        <div className="hero-visual">
+          <div className="hero-visual">
           <div className="hero-image-container">
             <img src="/route-images/route-1-nandi-hills.webp" alt="Motorcycle adventure" className="hero-image" />
-            <div className="hero-image-overlay">
+            
               <div className="hero-overlay-content">
                 <div className="hero-overlay-title">Nandi Hills Sunrise</div>
                 <div className="hero-overlay-subtitle">60 km • 2 hrs • Easy</div>
