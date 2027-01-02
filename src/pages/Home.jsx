@@ -47,7 +47,7 @@ const Home = () => {
           </div>
           <div className="hero-stats">
             <div className="hero-stat">
-              <div className="hero-stat-number">50+</div>
+              <div className="hero-stat-number">60+</div>
               <div className="hero-stat-label">Routes</div>
             </div>
             <div className="hero-stat">
@@ -112,7 +112,7 @@ const Home = () => {
           <div className="why-ride-grid">
             <div className="why-ride-card">
               <div className="why-ride-icon">🗺️</div>
-              <h3>50 Curated Routes</h3>
+              <h3>60 Curated Routes</h3>
               <p>Handpicked routes across Karnataka, from sunrise rides to long weekend escapes.</p>
             </div>
             <div className="why-ride-card">
