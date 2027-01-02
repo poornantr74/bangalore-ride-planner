@@ -644,7 +644,7 @@
   color: white;
 }
 
-/* Routes Grid */
+/* Routes Page Container - aligns header, filters and grid */ .route-list-page { padding: 24px; } .breadcrumb { display: flex; align-items: center; gap: 6px; white-space: nowrap; } /* Routes Grid */
 .routes-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
