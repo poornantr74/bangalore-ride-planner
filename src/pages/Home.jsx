@@ -2,6 +2,7 @@ import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Moon, Sunrise, Heart, MoveRight, Navigation, Star, Flame, Map, CloudSun, Fuel } from 'lucide-react';
 import { categories, bestPicks } from '../data/routeData';
+import { STATES, getStateStatusLabel } from '../data/statesData';
 import WeatherWidget from '../components/WeatherWidget';
 import BestRideNow from '../components/BestRideNow';
 import SmartRouteFinder from '../components/SmartRouteFinder';
@@ -75,15 +76,12 @@ const Home = () => {
             50+ routes &nbsp;•&nbsp; Live weather &nbsp;•&nbsp; Fuel cost on every ride
           </p>
         </div>
-
         <div className="hero-visual">
           <div className="visual-circle"></div>
           <div className="visual-circle-small"></div>
         </div>
       </section>
-
       <SunriseCountdown />
-
       {/* Best Ride Right Now Section */}
       <section className="best-ride-now-section" id="best-ride">
         <div className="section-header">
@@ -93,152 +91,163 @@ const Home = () => {
         </div>
         <BestRideNow />
       </section>
-
       {/* Smart Route Finder Section */}
       <section className="smart-finder-section">
         <div className="section-header">
-          <p className="section-kicker">Your time, your mood</p>
+          <p className="section-kicker">Find your perfect ride</p>
           <h2 className="section-title">Smart Route Finder</h2>
-          <p className="section-description">Tell us your time and mood — we will find the routes that fit</p>
+          <p className="section-description">Tell us your mood, time and distance — we'll find the perfect route for you</p>
         </div>
         <SmartRouteFinder />
       </section>
-
-{/* Explore on the Map Section */} <section className="map-section"> <div className="section-header"> <p className="section-kicker">All 50 routes at a glance</p> <h2 className="section-title">Explore on the Map</h2> <p className="section-description">Every route destination on one interactive map. Tap a marker to open the route.</p> </div> <RouteMap /> </section> {/* Live Weather Section */}
+      {/* Interactive Map Section */}
+      <section className="map-section">
+        <div className="section-header">
+          <p className="section-kicker">See every route on the map</p>
+          <h2 className="section-title">Interactive Route Map</h2>
+          <p className="section-description">Explore all 50 routes on the map — tap a marker to see the route details</p>
+        </div>
+        <RouteMap />
+      </section>
+      {/* Live Weather Section */}
       <section className="weather-section">
         <div className="section-header">
-          <p className="section-kicker">Before you ride</p>
-          <h2 className="section-title">Live Weather in Bangalore</h2>
-          <p className="section-description">Check the weather right now before you pick a ride</p>
+          <p className="section-kicker">Ride-ready weather</p>
+          <h2 className="section-title">Live Weather</h2>
+          <p className="section-description">Current Bangalore weather — updated every time you visit</p>
         </div>
-        <WeatherWidget placeName="Bangalore" />
+        <WeatherWidget />
       </section>
-
       {/* Best Picks Section */}
       <section className="best-picks-section">
         <div className="section-header">
           <p className="section-kicker">Rider favourites</p>
-          <div className="section-title-with-icon">
-            <Flame size={32} className="flame-icon" />
-            <h2 className="section-title">Best Picks</h2>
-          </div>
-          <p className="section-description">Our top 5 premium routes loved by riders</p>
+          <h2 className="section-title">Best Picks</h2>
+          <p className="section-description">Our top-rated rides, loved by Bangalore riders</p>
         </div>
-
         <div className="best-picks-grid">
-          {bestPicks.map((pick) => (
-            <div
-              key={pick.id}
-              className="best-pick-card"
-              onClick={() => handleBestPickClick(pick.routeId)}
-            >
-              <div className="best-pick-badge">
-                <Star size={14} />
-                <span>{pick.badge}</span>
+          {bestPicks.map((route) => (
+            <div key={route.id} className="best-pick-card" onClick={() => handleBestPickClick(route.id)}>
+              <div className="best-pick-rank">
+                <Star size={18} fill="currentColor" />
+                <span>#{route.rank}</span>
               </div>
-              <div className="best-pick-emoji">{pick.emoji}</div>
-              <h3 className="best-pick-name">{pick.name}</h3>
-              <div className="best-pick-info">
-                <span className="best-pick-distance">{pick.distance}</span>
-                <span className="best-pick-category">{pick.category}</span>
-              </div>
-              <button className="best-pick-btn">
-                View Route
-                <MoveRight size={16} />
-              </button>
+              <h3>{route.name}</h3>
+              <p className="best-pick-meta">{route.distance} km • {route.duration}</p>
+              <p className="best-pick-reason">{route.reason}</p>
+              <div className="best-pick-cta">View route <MoveRight size={16} /></div>
             </div>
           ))}
         </div>
       </section>
-
-      {/* Why ride with us */}
-      <section className="why-strip-section">
+      {/* Why Ride With Us Section */}
+      <section className="why-strip">
         <div className="section-header">
           <p className="section-kicker">Why ride with us</p>
-          <h2 className="section-title">Everything a Rider Needs, in One Place</h2>
+          <h2 className="section-title">Ride Smart, Ride Safe</h2>
         </div>
-        <div className="why-strip-grid">
-          <div className="why-strip-card">
-            <div className="why-strip-icon"><Map size={28} /></div>
-            <h3 className="why-strip-title">50 Curated Routes</h3>
-            <p className="why-strip-text">Sunrise, night, couple and long rides around Bangalore, picked by local riders.</p>
+        <div className="why-grid">
+          <div className="why-card">
+            <CloudSun size={28} />
+            <h3>Live Weather</h3>
+            <p>Real-time weather for every route before you ride.</p>
           </div>
-          <div className="why-strip-card">
-            <div className="why-strip-icon"><CloudSun size={28} /></div>
-            <h3 className="why-strip-title">Live Weather, Traffic Guide &amp; Safety</h3>
-            <p className="why-strip-text">Check the live weather, a traffic guide based on the time of day, and whether it is safe to ride right now — before you start.</p>
+          <div className="why-card">
+            <Navigation size={28} />
+            <h3>Traffic Guide</h3>
+            <p>Know the best time to ride and avoid the jams.</p>
           </div>
-          <div className="why-strip-card">
-            <div className="why-strip-icon"><Fuel size={28} /></div>
-            <h3 className="why-strip-title">Know Your Cost</h3>
-            <p className="why-strip-text">Fuel cost calculator and food &amp; petrol stops on every route, so no surprises on the road.</p>
+          <div className="why-card">
+            <Fuel size={28} />
+            <h3>Fuel Cost</h3>
+            <p>Know your trip cost before you start the engine.</p>
+          </div>
+          <div className="why-card">
+            <Map size={28} />
+            <h3>Route Map</h3>
+            <p>Every route plotted on an interactive map.</p>
           </div>
         </div>
       </section>
-
-      {/* Categories Section */}
+      {/* Ride Categories Section */}
       <section className="categories-section">
         <div className="section-header">
+          <p className="section-kicker">Choose your vibe</p>
           <h2 className="section-title">Ride Categories</h2>
-          <p className="section-description">Choose your adventure based on time, mood, and experience level</p>
+          <p className="section-description">Pick a category and find your perfect ride</p>
         </div>
-
         <div className="categories-grid">
           {categories.map((category) => {
             const IconComponent = iconMap[category.icon];
             return (
-              <div
-                key={category.id}
-                className="category-card"
-                onClick={() => handleCategoryClick(category.name)}
-              >
+              <div key={category.id} className="category-card" onClick={() => handleCategoryClick(category.name)}>
                 <div className="category-icon">
-                  <IconComponent size={28} />
+                  {IconComponent && <IconComponent size={32} />}
                 </div>
-                <h3 className="category-name">{category.emoji} {category.name}</h3>
-                <div className="category-arrow">
-                  <MoveRight size={20} />
-                </div>
+                <h3>{category.name}</h3>
+                <p>{category.description}</p>
+                <span className="category-count">{category.count} routes</span>
               </div>
             );
           })}
         </div>
       </section>
-
       {/* Stats Section */}
       <section className="stats-section">
         <div className="stat-item">
-          <div className="stat-number">50+</div>
-          <div className="stat-label">Curated Routes</div>
+          <span className="stat-number">50+</span>
+          <span className="stat-label">Curated Routes</span>
         </div>
-        <div className="stat-divider"></div>
         <div className="stat-item">
-          <div className="stat-number">2000+</div>
-          <div className="stat-label">Kilometers Mapped</div>
+          <span className="stat-number">4.9</span>
+          <span className="stat-label">Average Rating</span>
         </div>
-        <div className="stat-divider"></div>
         <div className="stat-item">
-          <div className="stat-number">4</div>
-          <div className="stat-label">Ride Categories</div>
+          <span className="stat-number">2000+</span>
+          <span className="stat-label">Km Covered</span>
+        </div>
+        <div className="stat-item">
+          <span className="stat-number">24/7</span>
+          <span className="stat-label">Ride Ready</span>
         </div>
       </section>
-
+      {/* Explore by State Section */}
+      <section className="explore-states-section">
+        <div className="section-header">
+          <p className="section-kicker">All India Ride Planner</p>
+          <h2 className="section-title">Explore by State</h2>
+          <p className="section-description">Starting with Karnataka, adding Andhra Pradesh next — every other state is coming soon</p>
+        </div>
+        <div className="states-grid">
+          {STATES.map((state) => (
+            <div key={state.id} className={`state-card state-card--${state.status}`} onClick={() => navigate(`/states/${state.id}`)}>
+              <h3>{state.name}</h3>
+              <span className="state-card__status">{getStateStatusLabel(state.status)}</span>
+              {state.status === 'live' && (
+                <p className="state-card__detail">Bangalore • 50 routes</p>
+              )}
+              {state.status === 'adding' && (
+                <p className="state-card__detail">26 districts • {state.totalPlaces} places</p>
+              )}
+              {state.status === 'coming-soon' && (
+                <p className="state-card__detail">Coming soon</p>
+              )}
+            </div>
+          ))}
+        </div>
+        <button className="hero-cta-secondary" onClick={() => navigate('/states')}>
+          View all states
+          <MoveRight size={20} />
+        </button>
+      </section>
       {/* CTA Section */}
       <section className="cta-section">
-        <div className="cta-content">
-          <Flame size={40} className="cta-flame" />
-          <h2 className="cta-title">Discover 50+ Bangalore Ride Routes – Start Exploring Now</h2>
-          <p className="cta-description">
-            Your next adventure is just a ride away. Explore sunrise hills, night cruises, and everything in between.
-          </p>
-          <button
-            className="cta-button"
-            onClick={() => navigate('/routes')}
-          >
-            Explore Routes
-            <MoveRight size={20} />
-          </button>
-        </div>
+        <h2>Ready to ride?</h2>
+        <p>Pick a route and hit the road — your next sunrise is waiting.</p>
+        <button className="hero-cta" onClick={() => navigate('/routes')}>
+          Explore All Routes
+          <MoveRight size={20} />
+        </button>
       </section>
     </div>
   );
