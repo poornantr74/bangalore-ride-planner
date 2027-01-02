@@ -3545,3 +3545,15 @@
     padding: 24px 16px;
   }
 }
+
+/* Footer link + district filter */
+.site-footer-link { color: #ff7043; text-decoration: none; font-weight: 600; }
+.site-footer-link:hover { text-decoration: underline; }
+.district-filter { margin: 24px 0; }
+.district-filter__label { display: block; font-weight: 600; margin-bottom: 8px; }
+.district-filter__select { width: 100%; max-width: 420px; padding: 12px; border-radius: 8px; border: 1px solid #444; background: #1a1a1a; color: #fff; font-size: 16px; }
+.district-filter__chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.district-chip { padding: 8px 14px; border-radius: 999px; border: 1px solid #444; background: #1a1a1a; color: #fff; cursor: pointer; font-size: 14px; }
+.district-chip--active { background: #ff5722; border-color: #ff5722; color: #fff; }
+.district-places { margin-top: 32px; }
+.district-places__link { color: #ff7043; text-decoration: none; font-weight: 600; }
