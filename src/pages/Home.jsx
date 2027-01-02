@@ -94,7 +94,7 @@ const Home = () => {
           <div className="why-ride-grid">
             <div className="why-ride-card">
               <div className="why-ride-icon">🗺️</div>
-              <h3>60 Curated Routes</h3>
+              <h3>67 Curated Routes</h3>
               <p>Handpicked routes across Karnataka, from sunrise rides to long weekend escapes.</p>
             </div>
             <div className="why-ride-card">
