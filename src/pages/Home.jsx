@@ -32,7 +32,7 @@ const Home = () => {
   return (
     <div className="home-container">
       {/* Best Ride Right Now */}
-      <section className="best-ride-section" id="best-picks">
+      <section className="best-ride-section" id="best-ride">
         <h2 className="section-title">Best Ride Right Now</h2>
         <BestRideNow onRouteClick={handleBestPickClick} />
       </section>
@@ -59,7 +59,7 @@ const Home = () => {
               <span>Explore Routes</span>
               <span className="btn-icon">→</span>
             </Link>
-            <button className="btn-secondary" onClick={() => scrollToSection('best-picks')}>
+            <button className="btn-secondary" onClick={() => scrollToSection('best-ride')}>
               Plan Your Ride
             </button>
           </div>
