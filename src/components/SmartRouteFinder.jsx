@@ -171,7 +171,7 @@ function SmartRouteFinder() {
                 <span className="smart-finder-duration">⏱️ {route.duration}</span>
               </div>
               <div className="smart-finder-info">
-                <span className="smart-finder-best">🌅 Best {route.bestTime}</span>
+                <span className="smart-finder-best">🌅 Best {' '}{route.bestTime}</span>
               </div>
               <div className="smart-finder-tags">
                 <span className="smart-finder-tag">{(route.category || []).join(' • ')}</span>
