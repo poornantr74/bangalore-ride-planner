@@ -392,7 +392,7 @@ const BestRideNow = () => {
                 </span>
               </div>
               <p className="best-ride-now-duration">
-                ⏱️ {pick.duration} • Best time {pick.bestTime}
+                ⏱️ {pick.duration} • Best {' '}{pick.bestTime}
               </p>
               <p className="best-ride-now-why">
                 {whyFor(pick, weatherKind, condition ? condition.label : '')}
