@@ -3396,3 +3396,152 @@
   font-size: 13px;
   margin: 12px 0 0;
 }
+
+/* Explore by State / States pages */
+.explore-states-section,
+.states-page,
+.state-detail-page,
+.district-detail-page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 24px;
+  color: #ffffff;
+}
+.states-header h1,
+.state-detail-page h1,
+.district-detail-page h1 {
+  font-size: 40px;
+  font-weight: 800;
+  margin: 12px 0;
+}
+.states-header p,
+.state-detail__note,
+.district-detail__summary {
+  color: #a0a0a0;
+  font-size: 17px;
+  line-height: 1.6;
+}
+.states-grid,
+.district-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 16px;
+  margin: 32px 0;
+}
+.state-card,
+.district-card,
+.state-city-card {
+  display: block;
+  background: #1a1a1a;
+  border: 1px solid #2a2a2a;
+  border-radius: 16px;
+  padding: 20px;
+  color: #ffffff;
+  text-decoration: none;
+  cursor: pointer;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+.state-card:hover,
+.district-card:hover,
+.state-city-card:hover {
+  border-color: #ff5722;
+  transform: translateY(-2px);
+}
+.state-card h2,
+.state-card h3,
+.district-card h2,
+.state-city-card h2 {
+  font-size: 20px;
+  margin: 0 0 10px;
+}
+.state-card--live,
+.state-card--adding {
+  border-color: rgba(255, 87, 34, 0.5);
+}
+.state-card__status {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 50px;
+  background: rgba(255, 87, 34, 0.15);
+  color: #ff5722;
+  font-size: 13px;
+  font-weight: 600;
+}
+.state-card--coming-soon .state-card__status {
+  background: rgba(255, 255, 255, 0.08);
+  color: #a0a0a0;
+}
+.state-card__detail,
+.district-card p,
+.state-city-card p {
+  color: #a0a0a0;
+  margin: 12px 0 0;
+}
+.state-city-card span {
+  color: #ff5722;
+  font-weight: 600;
+}
+.state-detail__back {
+  color: #ff5722;
+  text-decoration: none;
+  font-weight: 600;
+}
+.state-detail__cities {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
+  margin-top: 24px;
+}
+.district-category {
+  margin-top: 32px;
+}
+.district-category h2 {
+  font-size: 24px;
+  border-left: 4px solid #ff5722;
+  padding-left: 12px;
+}
+.district-place-list {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 12px;
+}
+.district-place {
+  background: #1a1a1a;
+  border: 1px solid #2a2a2a;
+  border-radius: 12px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.district-place__name {
+  font-weight: 600;
+}
+.district-place__type {
+  color: #ff5722;
+  font-size: 13px;
+  font-weight: 600;
+}
+.explore-states-section .hero-cta-secondary {
+  margin-top: 8px;
+}
+@media (max-width: 640px) {
+  .states-header h1,
+  .state-detail-page h1,
+  .district-detail-page h1 {
+    font-size: 28px;
+  }
+  .states-grid,
+  .district-list,
+  .district-place-list {
+    grid-template-columns: 1fr;
+  }
+  .explore-states-section,
+  .states-page,
+  .state-detail-page,
+  .district-detail-page {
+    padding: 24px 16px;
+  }
+}
