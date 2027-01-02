@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Moon, Sunrise, Heart, MoveRight, Navigation, Star, Flame, Map, CloudSun, Fuel } from 'lucide-react';
-import { categories } from '../data/routeData';
+import { categories, routes } from '../data/routeData';
 import WeatherWidget from '../components/WeatherWidget';
 import BestRideNow from '../components/BestRideNow';
 import SmartRouteFinder from '../components/SmartRouteFinder';
@@ -152,6 +152,7 @@ const Home = () => {
           <div className="categories-grid">
             {categories.map((category) => {
               const IconComponent = iconMap[category.icon] || Heart;
+              const routeCount = routes.filter((route) => route.category.includes(category.name)).length;
               return (
                 <div key={category.id} className="category-card" onClick={() => handleCategoryClick(category.name)}>
                   <div className="category-icon" style={{ backgroundColor: category.color + '20', color: category.color }}>
@@ -159,7 +160,7 @@ const Home = () => {
                   </div>
                   <h3>{category.name}</h3>
                   <p>{category.description}</p>
-                  <span className="category-count">{category.count} routes</span>
+                  <span className="category-count">{routeCount} routes</span>
                 </div>
               );
             })}
