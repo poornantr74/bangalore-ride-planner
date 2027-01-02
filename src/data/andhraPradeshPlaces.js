@@ -1,6 +1,6 @@
 // Andhra Pradesh places by district (175 places). Keys are district slugs
-// matching slugifyDistrict in StateDetail.jsx. No route details yet:
-// routes for these places are adding soon.
+// matching slugifyDistrict in StateDetail.jsx. Live routes are matched to places via getRoutesForPlaces:
+// districts with no live routes yet show only their places list.
 
 export const CATEGORIES = [
   "Temples",
@@ -265,4 +265,4 @@ export const ANDHRA_PRADESH_TOTAL_PLACES = Object.values(
   ANDHRA_PRADESH_PLACES
 ).reduce((total, places) => total + places.length, 0);
 
-export const getRoutesForPlaces = (places, allRoutes) => { const normalize = (s) => s.toLowerCase().replace(/[^a-z0-9]/g, ""); const names = (places || []).map((p) => normalize(p.name)); return (allRoutes || []).filter((route) => { const n = normalize(route.name); return names.some((name) => name && n.includes(name)); }); }; export default ANDHRA_PRADESH_PLACES;
+export const getRoutesForPlaces = (places, allRoutes) => { const normalize = (s) => s.toLowerCase().replace(/[^a-z0-9]/g, ""); const names = (places || []).flatMap((p) => { const full = normalize(p.name); const head = normalize(p.name.split("—")[0]); return head && head !== full ? [full, head] : [full]; }); return (allRoutes || []).filter((route) => { const n = normalize(route.name); return names.some((name) => name && n.includes(name)); }); }; export default ANDHRA_PRADESH_PLACES;
