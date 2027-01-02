@@ -118,9 +118,9 @@ const RouteList = () => {
             onChange={(e) => setSearchTerm(e.target.value)}
           />
         </div>
-        <div className="category-filters">
+        <div className="category-buttons">
           <button
-            className={`filter-btn ${selectedCategory === 'All' ? 'active' : ''}`}
+            className={`category-btn ${selectedCategory === 'All' ? 'active' : ''}`}
             onClick={() => setSelectedCategory('All')}
           >
             <Filter size={16} /> All Routes
@@ -128,7 +128,7 @@ const RouteList = () => {
           {categories.map(cat => (
             <button
               key={cat.id}
-              className={`filter-btn ${selectedCategory === cat.name ? 'active' : ''}`}
+              className={`category-btn ${selectedCategory === cat.name ? 'active' : ''}`}
               onClick={() => setSelectedCategory(cat.name)}
             >
               {cat.name}
