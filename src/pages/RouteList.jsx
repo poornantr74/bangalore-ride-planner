@@ -105,7 +105,7 @@ const RouteList = () => {
           <span className="breadcrumb-current">All Routes</span>
         </div>
         <h1>All Routes</h1>
-        <p>Discover {routes.length} amazing rides from Bangalore</p>
+        <p>Discover {routes.length} amazing rides across India</p>
       </div>
 
       <div className="filters-section">
