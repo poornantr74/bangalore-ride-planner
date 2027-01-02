@@ -81,7 +81,7 @@ export default function App() {
           <Route path="/routes" element={<RouteList />} />
           <Route path="/routes/:id" element={<RouteDetail />} />
           <Route path="/states" element={<States />} />
-          <Route path="/states/andhra-pradesh/:districtId" element={<DistrictDetail />} />
+          <Route path="/states/:stateId/:districtId" element={<DistrictDetail />} />
           <Route path="/states/:stateId" element={<StateDetail />} />
           <Route path="/about" element={<About />} />
           <Route path="*" element={<Home />} />
