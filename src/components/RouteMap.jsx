@@ -1,29 +1,25 @@
 import { useEffect, useRef, useState } from 'react';
 import { routes } from '../data/routeData';
 
+const BANGALORE = [13.0827, 77.5871];
+
 const LEAFLET_CSS = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';
 const LEAFLET_JS = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
-const BANGALORE = [13.0827, 77.5877];
 
-// Leaflet is also loaded from the CDN in public/index.html. If it is not
-// there (for example the CDN script failed), load it on demand so the
-// map still works. The rest of the page never depends on this.
+// Load Leaflet from the CDN, once, and return window.L.
 function loadLeaflet() {
+  if (typeof window === 'undefined') {
+    return Promise.reject(new Error('Leaflet is not available'));
+  }
   if (window.L) return Promise.resolve(window.L);
-  return new Promise((resolve, reject) => {
-    if (!document.querySelector('link[data-leaflet]')) {
-      const link = document.createElement('link');
-      link.rel = 'stylesheet';
-      link.href = LEAFLET_CSS;
-      link.setAttribute('data-leaflet', 'true');
-      document.head.appendChild(link);
-    }
-    const existing = document.querySelector('script[data-leaflet]');
-    if (existing) {
+  const existing = document.querySelector('script[data-leaflet]');
+  if (existing) {
+    return new Promise((resolve, reject) => {
       existing.addEventListener('load', () => resolve(window.L));
       existing.addEventListener('error', () => reject(new Error('Leaflet failed to load')));
-      return;
-    }
+    });
+  }
+  return new Promise((resolve, reject) => {
     const script = document.createElement('script');
     script.src = LEAFLET_JS;
     script.async = true;
@@ -69,17 +65,23 @@ const RouteMap = () => {
             iconAnchor: [9, 9],
             popupAnchor: [0, -10],
           });
-          
           routes
             .filter((route) => Array.isArray(route.coords) && route.coords.length === 2)
             .forEach((route) => {
               const marker = L.marker(route.coords, { icon: pin, title: route.name }).addTo(map);
               marker.bindPopup(
-                '<div class="route-map-popup"><strong>' + route.name + '</strong><br /><span>' + route.distance + '</span><br /><a href="/routes/' + route.id + '">View Route &rarr;</a></div>'
+                '<div class="route-map-popup"><strong>' + route.name + '</strong><br /><span>' + route.distance + ' km \u2022 ' + route.duration + '</span><br /><a href="/routes/' + route.id + '">View Route &rarr;</a></div>'
               );
-              
             });
-          } catch (err) {
+          // Frame every loaded marker, so Andhra Pradesh places show on the
+          // map too once they have coordinates — the map is not fixed to Bangalore.
+          const points = routes
+            .filter((route) => Array.isArray(route.coords) && route.coords.length === 2)
+            .map((route) => route.coords);
+          if (points.length > 0) {
+            map.fitBounds(L.latLngBounds(points), { padding: [30, 30] });
+          }
+        } catch (err) {
           setMapError('The interactive map could not be loaded right now.');
         }
       })
