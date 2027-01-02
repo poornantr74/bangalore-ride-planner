@@ -3816,3 +3816,17 @@ section[id],
 
 
 
+/* Routes page top-section fix (2027-01-02): the JSX uses .route-list-page / .route-list-header / .filters-section (plural), but the CSS only defined .filter-section (singular) and gave .route-list-page only padding, so the search bar, pills row and count stacked with no gap and touched. Tailwind preflight also makes svg display:block, so the Filter icon in the All Routes pill stacked above its text. These scoped rules (appended last, so they win) give the top section real spacing and make every pill a single-line inline-flex row with its icon beside the text. */
+.route-list-page { display: flex; flex-direction: column; gap: 24px; box-sizing: border-box; }
+.route-list-page .route-list-header { display: flex; flex-direction: column; gap: 12px; margin: 0; }
+.route-list-page .route-list-header h1 { margin: 0; line-height: 1.2; }
+.route-list-page .route-list-header p { margin: 0; line-height: 1.6; }
+.route-list-page .breadcrumb { margin: 0; flex-wrap: wrap; }
+.route-list-page .filters-section { display: flex; flex-direction: column; gap: 20px; width: 100%; margin: 0; }
+.route-list-page .filters-section .search-bar { margin: 0; width: 100%; }
+.route-list-page .filters-section .category-buttons { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 0; }
+.route-list-page .category-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; line-height: 1; white-space: nowrap; flex-shrink: 0; box-sizing: border-box; }
+.route-list-page .category-btn svg { display: inline-block; flex: none; width: 16px; height: 16px; vertical-align: middle; }
+.route-list-page .routes-count { margin: 0; line-height: 1.5; }
+.route-list-page .routes-grid { margin-top: 0; }
+@media (max-width: 900px) { .route-list-page { gap: 20px; padding: 20px 16px; } .route-list-page .filters-section { gap: 16px; } .route-list-page .category-buttons { gap: 10px; } }
