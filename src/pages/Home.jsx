@@ -48,7 +48,7 @@ const Home = () => {
         </div>
           <div className="hero-visual">
           <div className="hero-image-container">
-            <img src="/route-images/route-1-nandi-hills.webp" alt="Motorcycle adventure" className="hero-image" /> <div className="hero-image-overlay"> <div className="hero-image-overlay">
+            <img src="/route-images/route-1-nandi-hills.webp" alt="Motorcycle adventure" className="hero-image" /> <div className="hero-image-overlay">
             
               <div className="hero-overlay-content">
                 <div className="hero-overlay-title">Nandi Hills Sunrise</div>
