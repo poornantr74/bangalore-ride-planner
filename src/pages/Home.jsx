@@ -1,25 +1,17 @@
 import React from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Moon, Sunrise, Heart, MoveRight, Navigation, Star, Flame, Map, CloudSun, Fuel } from 'lucide-react';
-import { categories, routes } from '../data/routeData';
+import { routes } from '../data/routeData';
 import WeatherWidget from '../components/WeatherWidget';
 import BestRideNow from '../components/BestRideNow';
 import SmartRouteFinder from '../components/SmartRouteFinder';
 import SunriseCountdown from '../components/SunriseCountdown';
 import RouteMap from '../components/RouteMap';
 
-const iconMap = {
-  Moon: Moon,
-  Sunrise: Sunrise,
-  Heart: Heart,
-  MoveRight: MoveRight
-};
+
 
 const Home = () => {
   const navigate = useNavigate();
-  const handleCategoryClick = (categoryName) => {
-    navigate('/routes', { state: { selectedCategory: categoryName } });
-  };
+  
   const handleBestPickClick = (routeId) => {
     navigate(`/routes/${routeId}`);
   };
@@ -142,29 +134,6 @@ const Home = () => {
           <h2>Ready to Ride?</h2>
           <p>Pick a route, check the weather, and hit the road. Your next adventure is waiting.</p>
           <button className="cta-button" onClick={() => navigate('/routes')}>Browse All Routes</button>
-        </div>
-      </div>
-      {/* Ride Categories */}
-      <div className="categories-section">
-        <div className="container">
-          <h2 className="section-title">Ride Categories</h2>
-          <p className="section-subtitle">Find your perfect ride style</p>
-          <div className="categories-grid">
-            {categories.map((category) => {
-              const IconComponent = iconMap[category.icon] || Heart;
-              const routeCount = routes.filter((route) => route.category.includes(category.name)).length;
-              return (
-                <div key={category.id} className="category-card" onClick={() => handleCategoryClick(category.name)}>
-                  <div className="category-icon" style={{ backgroundColor: category.color + '20', color: category.color }}>
-                    <IconComponent size={28} />
-                  </div>
-                  <h3>{category.name}</h3>
-                  <p>{category.description}</p>
-                  <span className="category-count">{routeCount} routes</span>
-                </div>
-              );
-            })}
-          </div>
         </div>
       </div>
     </div>
